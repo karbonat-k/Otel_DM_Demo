@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 
 GROUP_MSG = (
     "20 ve üzeri kişilik grup konaklamaları ve etkinlikler için özel grup indirimi uyguluyoruz. "
-    "Lütfen info@korykoshotel.com adresine yazın veya +90 324 523 00 42 numaralı hattımızdan bize ulaşın."
+    "Lütfen info@korykoshotel.com adresine yazın veya +90 506 386 53 50 numaralı hattımızdan bize ulaşın."
 )
 
 
@@ -246,7 +246,7 @@ def contains_price_mention(text: str) -> bool:
 
 PRICE_NOT_GROUNDED_FALLBACK = (
     "Bu tutarı şu anda kesin olarak doğrulayamadım. Güncel fiyatı öğrenmek için lütfen "
-    "giriş-çıkış tarihlerinizi ve kişi sayısını tekrar yazar mısınız, ya da +90 324 523 00 42 "
+    "giriş-çıkış tarihlerinizi ve kişi sayısını tekrar yazar mısınız, ya da +90 506 386 53 50 "
     "numaralı hattımızdan bize ulaşabilirsiniz."
 )
 

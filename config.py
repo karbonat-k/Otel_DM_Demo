@@ -58,8 +58,8 @@ class Config:
     def from_env() -> "Config":
         return Config(
             hotel_name=os.getenv("HOTEL_NAME", "Korykos Boutique Hotel & Beach"),
-            hotel_phone=os.getenv("HOTEL_PHONE", "+90 324 523 00 42"),
-            hotel_whatsapp=os.getenv("HOTEL_WHATSAPP", "+90 532 000 33 42"),
+            hotel_phone=os.getenv("HOTEL_PHONE", "+90 506 386 53 50"),
+            hotel_whatsapp=os.getenv("HOTEL_WHATSAPP", "+90 506 386 53 50"),
             hotel_email=os.getenv("HOTEL_EMAIL", "info@korykoshotel.com"),
             hotel_website=os.getenv("HOTEL_WEBSITE", "https://www.korykoshotel.com"),
             openai_api_key=os.getenv("OPENAI_API_KEY"),
