@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otel AI Asistanı — Kurulum Bilgi Formu</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    /* Üst Sticky Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .save-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .reset-link {
+      background: none;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .reset-link:hover { border-color: var(--danger); color: var(--danger); }
+
+    /* İlerleme Çubuğu */
+    .progress-track {
+      height: 4px;
+      background: #e2e8f0;
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #4f46e5);
+      width: 16.6%;
+      transition: width 0.25s ease;
+    }
+
+    /* Ana Konteyner */
+    .container {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Karşılama Kartı */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; line-height: 1.25; }
+    .hero p { font-size: 14px; color: #cbd5e1; max-width: 720px; }
+
+    /* Adım Sekmeleri */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .step-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .step-tab:hover { border-color: var(--primary); }
+    .step-tab.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+    .step-num {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+    }
+    .step-tab.active .step-num { color: var(--primary); }
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    @media (max-width: 780px) {
+      .stepper {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .hero { padding: 20px; }
+      .hero h1 { font-size: 20px; }
+    }
+
+    /* Form Kartı */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-header p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section-divider {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 22px 0 12px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .field label .req { color: var(--danger); }
+    .field .hint {
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="url"],
+    .field input[type="number"],
+    .field input[type="password"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    /* Checkbox / Chip Grupları */
+    .check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-pill input { accent-color: var(--primary); }
+
+    /* Dinamik Kartlar (Oda / Etkinlik / FAQ) */
+    .repeat-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .repeat-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .repeat-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .btn-remove {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-add {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.15s;
+    }
+    .btn-add:hover { background: #dbeafe; }
+
+    /* Özel Gün Toggle */
+    .event-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .toggle-label input { width: 17px; height: 17px; accent-color: var(--primary); }
+    .event-body { margin-top: 12px; }
+    .event-body.hidden { display: none; }
+
+    /* Fotoğraf Yükleyici */
+    .upload-box {
+      background: var(--surface-soft);
+      border: 2px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 8px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .photo-tile {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .photo-tile img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-meta {
+      padding: 6px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .photo-del {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Alt Navigasyon */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.28);
+    }
+    .btn-success:hover { background: #047857; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .step-pane { display: none; }
+    .step-pane.active { display: block; }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert-box.error {
+      display: block;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+    }
+
+    /* Başarı Ekranı */
+    .success-screen {
+      display: none;
+      background: var(--surface);
+      border: 1px solid #a7f3d0;
+      border-radius: 20px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .success-screen.visible { display: block; }
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .success-screen h2 { font-size: 22px; margin-bottom: 8px; }
+    .success-screen p { color: var(--muted); font-size: 14px; max-width: 560px; margin: 0 auto 16px; }
+    .submission-code {
+      display: inline-block;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🏨</div>
+        <span>AI Otel Asistanı • Kurulum Portalı</span>
+      </div>
+      <div class="save-status">
+        <span id="saveIndicator">💾 Taslak otomatik kaydedilir</span>
+        <button type="button" class="reset-link" onclick="clearDraft()">Taslağı Sıfırla</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">100% Otelinize Özel Kurulum</div>
+      <h1>Otelinizin AI DM Asistanı Kurulum Formu</h1>
+      <p>
+        Asistanınızın misafirlerinize yalnızca otelinizin gerçek kuralları, fiyatları ve olanaklarıyla eksiksiz yanıt vermesi için aşağıdaki adımları boş vaktinizde doldurabilirsiniz.
+        Yazdığınız her bilgi tarayıcınızda otomatik kaydedilir; sayfayı kapatsanız bile kaldığınız yerden devam edebilirsiniz.
+      </p>
+    </section>
+
+    <div id="wizardWrap">
+      <!-- Adım Sekmeleri -->
+      <nav class="stepper" id="stepper">
+        <button type="button" class="step-tab active" onclick="goStep(0)">
+          <span class="step-num">Adım 1</span>
+          <span class="step-label">Otel Kimliği</span>
+        </button>
+        <button type="button" class="step-tab" onclick="goStep(1)">
+          <span class="step-num">Adım 2</span>
+          <span class="step-label">Kurallar & Çocuk</span>
+        </button>
+        <button type="button" class="step-tab" onclick="goStep(2)">
+          <span class="step-num">Adım 3</span>
+          <span class="step-label">Odalar & Fiyat</span>
+        </button>
+        <button type="button" class="step-tab" onclick="goStep(3)">
+          <span class="step-num">Adım 4</span>
+          <span class="step-label">Plaj, Yemek, SPA</span>
+        </button>
+        <button type="button" class="step-tab" onclick="goStep(4)">
+          <span class="step-num">Adım 5</span>
+          <span class="step-label">Etkinlik & Bot</span>
+        </button>
+        <button type="button" class="step-tab" onclick="goStep(5)">
+          <span class="step-num">Adım 6</span>
+          <span class="step-label">Fotoğraf & Gönder</span>
+        </button>
+      </nav>
+
+      <div id="errorBanner" class="alert-box"></div>
+
+      <form id="onboardingForm" onsubmit="return false;">
+
+        <!-- ==================== ADIM 1: OTEL KİMLİĞİ ==================== -->
+        <section class="step-pane active" data-step="0">
+          <div class="card">
+            <div class="card-header">
+              <h2>1️⃣ Otel Kimliği ve Teknik Bilgiler</h2>
+              <p>Asistanın kendini doğru tanıtması, iletişim bilgilerini paylaşması ve acil durumlarda size ulaşması için temel bilgiler.</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Otelin Resmi Adı <span class="req">*</span></label>
+                <input type="text" data-bind="identity.hotel_name" placeholder="Örn: Korykos Boutique Hotel & Beach" />
+              </div>
+              <div class="field">
+                <label>Formu Dolduran Yetkili (Ad Soyad / Görev) <span class="req">*</span></label>
+                <input type="text" data-bind="identity.contact_person" placeholder="Örn: Ahmet Yılmaz — Genel Müdür" />
+              </div>
+              <div class="field">
+                <label>Instagram Kullanıcı Adı</label>
+                <input type="text" data-bind="identity.instagram" placeholder="Örn: @korykoshotel" />
+              </div>
+              <div class="field">
+                <label>Web Sitesi</label>
+                <input type="url" data-bind="identity.website" placeholder="https://www.oteliniz.com" />
+              </div>
+              <div class="field">
+                <label>Online Rezervasyon Linki (Varsa)</label>
+                <input type="url" data-bind="identity.booking_url" placeholder="https://oteliniz.hotelrunner.com/..." />
+              </div>
+              <div class="field">
+                <label>Resepsiyon Telefonu</label>
+                <input type="text" data-bind="identity.phone" placeholder="+90 242 ..." />
+              </div>
+              <div class="field">
+                <label>WhatsApp Rezervasyon Hattı</label>
+                <input type="text" data-bind="identity.whatsapp" placeholder="+90 532 ..." />
+              </div>
+              <div class="field">
+                <label>Rezervasyon / Bilgi E-postası</label>
+                <input type="email" data-bind="identity.email" placeholder="info@oteliniz.com" />
+              </div>
+            </div>
+
+            <div class="section-divider">Tesis Profili ve Sistem Entegrasyonu</div>
+            <div class="grid-3">
+              <div class="field">
+                <label>Otel Kategorisi</label>
+                <input type="text" data-bind="identity.category" placeholder="Örn: Denize Sıfır Butik Otel / 4★" />
+              </div>
+              <div class="field">
+                <label>Açık Olduğu Dönem</label>
+                <input type="text" data-bind="identity.season" placeholder="Örn: 12 ay açık / Nisan–Ekim" />
+              </div>
+              <div class="field">
+                <label>Toplam Oda & Yatak Sayısı</label>
+                <input type="text" data-bind="identity.room_bed_count" placeholder="Örn: 30 oda / 85 yatak" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Kullandığınız Rezervasyon / Kanal Yöneticisi (PMS)</label>
+                <select data-bind="identity.pms">
+                  <option value="">Seçiniz...</option>
+                  <option value="HotelRunner">HotelRunner</option>
+                  <option value="ElektraWeb">ElektraWeb</option>
+                  <option value="Sedna">Sedna</option>
+                  <option value="HMS / OtelZ / Diğer PMS">HMS / Diğer PMS</option>
+                  <option value="Yok (Manuel fiyat listesi kullanıyoruz)">Yok (Manuel fiyat listesi kullanıyoruz)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Acil Şikâyet / Pazarlık Bildirimi Kime Gitsin?</label>
+                <input type="text" data-bind="identity.escalation_contact" placeholder="Örn: Mehmet Bey (Resepsiyon Müdürü) - 0532..." />
+                <span class="hint">Bot bir şikâyet veya özel indirim talebi gördüğünde bu kişiye anlık bildirim atar.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== ADIM 2: KURALLAR & ÇOCUK ==================== -->
+        <section class="step-pane" data-step="1">
+          <div class="card">
+            <div class="card-header">
+              <h2>2️⃣ Otel Politikaları, Hassas Kurallar ve Çocuk Yaşı</h2>
+              <p>Misafirlerin DM'den en sık sorduğu ve yanlış cevaplanmasını asla istemediğiniz kurallar.</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Evlilik Cüzdanı Şartı</label>
+                <select data-bind="policies.marriage_certificate">
+                  <option value="">Seçiniz...</option>
+                  <option value="Yok — Evlilik cüzdanı şartı aranmaz, kimlik/pasaport yeterlidir">Hayır, evlilik cüzdanı şartı YOK</option>
+                  <option value="Var — Çift konaklamalarında evlilik cüzdanı zorunludur">Evet, evlilik cüzdanı şartı VAR</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Giriş (Check-in) / Çıkış (Check-out) Saatleri</label>
+                <input type="text" data-bind="policies.checkin_checkout" placeholder="Örn: Giriş 14:00 / Çıkış 12:00" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Erken Giriş / Geç Çıkış Politikası</label>
+              <input type="text" data-bind="policies.early_late" placeholder="Örn: Müsaitliğe göre ücretsiz, garanti istenirse yarım günlük ücret" />
+            </div>
+
+            <div class="field">
+              <label>İptal ve İade Şartları</label>
+              <textarea data-bind="policies.cancellation" placeholder="Örn: Girişe 7 gün kalaya kadar %100 ücretsiz iptal. 7 günden az kalırsa 1 gece kesinti veya tarih değişikliği hakkı."></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Ödeme Yöntemleri ve Kapora Kuralı</label>
+                <input type="text" data-bind="policies.payment" placeholder="Örn: Nakit (TL/EUR/USD), Kart, Havale; %30 ön ödeme" />
+              </div>
+              <div class="field">
+                <label>Kredi Kartına Taksit Seçenekleri</label>
+                <input type="text" data-bind="policies.installments" placeholder="Örn: Bonus, Maximum, World, Bankkart vade farksız 3 taksit" />
+              </div>
+              <div class="field">
+                <label>Evcil Hayvan (Pet) Politikası</label>
+                <input type="text" data-bind="policies.pets" placeholder="Örn: 10 kg'a kadar bahçe katında kabul, günlük 350 TL / Kabul edilmiyor" />
+              </div>
+              <div class="field">
+                <label>Alkol Servisi</label>
+                <input type="text" data-bind="policies.alcohol" placeholder="Örn: Restoran ve barda var / Alkolsüz aile oteliyiz" />
+              </div>
+              <div class="field">
+                <label>Sigara Politikası</label>
+                <input type="text" data-bind="policies.smoking" placeholder="Örn: Oda içlerinde yasak, balkon ve teraslarda serbest" />
+              </div>
+              <div class="field">
+                <label>Otopark ve Elektrikli Araç Şarjı</label>
+                <input type="text" data-bind="policies.parking_ev" placeholder="Örn: Ücretsiz açık otopark + 22 kW EV şarj istasyonu" />
+              </div>
+              <div class="field">
+                <label>Wi-Fi Kapsama ve Ücret</label>
+                <input type="text" data-bind="policies.wifi" placeholder="Örn: Tüm odalar, bahçe ve plajda ücretsiz fiber Wi-Fi" />
+              </div>
+              <div class="field">
+                <label>Bina, Asansör ve Engelsiz Erişim</label>
+                <input type="text" data-bind="policies.accessibility" placeholder="Örn: 3 katlı, asansör var, 1 adet engelsiz oda mevcut" />
+              </div>
+            </div>
+
+            <div class="section-divider">👶 Çocuk Yaş Politikası (Fiyat Hesabı İçin Kritik)</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Ücretsiz Çocuk Yaş Aralığı</label>
+                <input type="text" data-bind="child_policy.free_range" placeholder="Örn: 0–6 yaş 1. çocuk ücretsiz (2. çocuk indirimli)" />
+              </div>
+              <div class="field">
+                <label>İndirimli Çocuk Yaş Aralığı ve Oranı</label>
+                <input type="text" data-bind="child_policy.discounted_range" placeholder="Örn: 7–11 yaş %50 indirimli / +%15 ek ücret" />
+              </div>
+              <div class="field">
+                <label>Kaç Yaş ve Üzeri Yetişkin Sayılır?</label>
+                <input type="text" data-bind="child_policy.adult_age" placeholder="Örn: 12 yaş ve üzeri yetişkin sayılır" />
+              </div>
+              <div class="field">
+                <label>Bebek Yatağı / Park Yatak</label>
+                <input type="text" data-bind="child_policy.baby_cot" placeholder="Örn: Tüm odalara talep üzerine ücretsiz eklenir" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== ADIM 3: ODALAR & FİYAT ==================== -->
+        <section class="step-pane" data-step="2">
+          <div class="card">
+            <div class="card-header">
+              <h2>3️⃣ Oda Tipleri ve Fiyatlandırma Yapısı</h2>
+              <p>Botun oda kapasitesini, manzarasını ve hangi odada jakuzi olup olmadığını %100 doğru bilmesi için tüm oda tiplerinizi ekleyin.</p>
+            </div>
+
+            <div id="roomsContainer"></div>
+            <button type="button" class="btn-add" onclick="addRoom()">+ Yeni Oda Tipi Ekle</button>
+
+            <div class="section-divider">Ortak Oda Donanımları & Konsept Fiyat Notları</div>
+            <div class="field">
+              <label>Tüm Odalardaki Ortak Donanımlar</label>
+              <textarea data-bind="rooms_meta.common_amenities" placeholder="Örn: Klima, balkon, ücretsiz Wi-Fi, Smart TV, minibar (girişte 2 su ücretsiz), çay-kahve seti, kasa, saç kurutma, terlik"></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Oda Temizliği / Havlu & Çarşaf Değişimi</label>
+                <input type="text" data-bind="rooms_meta.housekeeping" placeholder="Örn: Her gün temizlik, 2 günde bir çarşaf, her gün havlu" />
+              </div>
+              <div class="field">
+                <label>Grup Konaklama Eşiği</label>
+                <input type="text" data-bind="pricing.group_threshold" placeholder="Örn: 15 kişi veya 6 oda üzeri satış ekibine devredilsin" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Sunduğunuz Konaklama Konseptleri</label>
+              <div class="check-group">
+                <label class="check-pill"><input type="checkbox" data-check="pricing.concepts" value="Sadece Oda (RO)" /> Sadece Oda</label>
+                <label class="check-pill"><input type="checkbox" data-check="pricing.concepts" value="Oda + Kahvaltı (BB)" /> Oda + Kahvaltı</label>
+                <label class="check-pill"><input type="checkbox" data-check="pricing.concepts" value="Yarım Pansiyon (HB)" /> Yarım Pansiyon</label>
+                <label class="check-pill"><input type="checkbox" data-check="pricing.concepts" value="Tam Pansiyon (FB)" /> Tam Pansiyon</label>
+                <label class="check-pill"><input type="checkbox" data-check="pricing.concepts" value="Her Şey Dahil (AI)" /> Her Şey Dahil</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Fiyat, Sezon, Hafta Sonu veya Konsept Farkı Notlarınız</label>
+              <textarea data-bind="pricing.notes" placeholder="Örn: Yarım pansiyon kişi başı +750 TL; Cuma-Cumartesi +%10 hafta sonu farkı; sezonluk fiyat tablosu varsa Adım 6'da link ekleyebilirsiniz."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== ADIM 4: YEMEK, PLAJ, SPA, ULAŞIM ==================== -->
+        <section class="step-pane" data-step="3">
+          <div class="card">
+            <div class="card-header">
+              <h2>4️⃣ Yeme–İçme, Plaj, Havuz, SPA ve Ulaşım</h2>
+              <p>Otelinizde bulunmayan bölümleri boş bırakabilir veya kısaca "Yok" yazabilirsiniz.</p>
+            </div>
+
+            <div class="section-divider" style="margin-top:0; padding-top:0; border-top:none;">🍽️ Yeme–İçme & Canlı Müzik</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Kahvaltı Saatleri ve İçeriği</label>
+                <textarea data-bind="dining.breakfast" placeholder="Örn: 08:00–11:00 serpme/açık büfe; sınırsız çay, filtre kahve ve portakal suyu dahil"></textarea>
+              </div>
+              <div class="field">
+                <label>Akşam Yemeği Saatleri ve İçeriği (Varsa)</label>
+                <textarea data-bind="dining.dinner" placeholder="Örn: 19:00–21:30 seçmeli 4 çeşit Akdeniz menüsü, su dahil, diğer içecekler ekstra"></textarea>
+              </div>
+              <div class="field">
+                <label>Restoranlar & Barlar (Adı, Saatleri, Mutfak)</label>
+                <textarea data-bind="dining.restaurants" placeholder="Örn: Teras Restoran (08:00–23:30), Plaj Bar (10:00–00:00)"></textarea>
+              </div>
+              <div class="field">
+                <label>Haftalık Canlı Müzik / Özel Beslenme / Oda Servisi</label>
+                <textarea data-bind="dining.music_and_diet" placeholder="Örn: Cuma-Cumartesi 20:30 canlı akustik müzik ücretsiz; vegan/glütensiz hazırlık yapılıyor"></textarea>
+              </div>
+            </div>
+            <div class="field">
+              <label>Balayı / Doğum Günü / Yıl Dönümü Sürprizleri</label>
+              <input type="text" data-bind="dining.celebration_perks" placeholder="Örn: Ücretsiz oda süslemesi, meyve sepeti ve 2 kişilik pasta (önceden haber verilirse)" />
+            </div>
+
+            <div class="section-divider">🏖️ Plaj, Havuz, Günübirlik (Day Use) ve SPA</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Denize Mesafe, Plaj Tipi & Şezlong Ücreti</label>
+                <textarea data-bind="facilities.beach" placeholder="Örn: Denize sıfır ince kum plaj, şezlong/şemsiye/havlu otel misafirine ücretsiz"></textarea>
+              </div>
+              <div class="field">
+                <label>Havuzlar (Açık/Kapalı, Isıtma, Çocuk Havuzu, Bone)</label>
+                <textarea data-bind="facilities.pools" placeholder="Örn: 1 açık havuz (145 cm, baharda ısıtmalı) + 1 çocuk havuzu, 08:00–20:00, bone zorunlu değil"></textarea>
+              </div>
+              <div class="field">
+                <label>Günübirlik (Day Use) Havuz / Plaj Kullanımı</label>
+                <input type="text" data-bind="facilities.day_use" placeholder="Örn: 09:30–18:30 yetişkin 950 TL, 7-11 yaş 475 TL / Günübirlik kabul etmiyoruz" />
+              </div>
+              <div class="field">
+                <label>SPA, Hamam, Sauna ve Masaj Fiyatları</label>
+                <textarea data-bind="facilities.spa" placeholder="Örn: Hamam & sauna konaklayanlara ücretsiz (10:00–18:00); kese-köpük 1.200 TL, masaj 1.600 TL"></textarea>
+              </div>
+            </div>
+            <div class="field">
+              <label>Çocuk Olanakları & Aktiviteler (Ücretsiz / Ücretli)</label>
+              <input type="text" data-bind="facilities.kids_activities" placeholder="Örn: Çocuk oyun parkı, kano (ücretsiz), tekne turu ve dalış (ücretli)" />
+            </div>
+
+            <div class="section-divider">📍 Konum, Havalimanı Transferi ve Toplu Taşıma</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Açık Adres ve Google Maps Linki</label>
+                <textarea data-bind="location.address" placeholder="Mahalle, cadde, ilçe/il + varsa Google Maps linki"></textarea>
+              </div>
+              <div class="field">
+                <label>Önemli Noktalara Mesafeler</label>
+                <textarea data-bind="location.distances" placeholder="Örn: Havalimanı 45 dk, şehir merkezi 15 dk, antik kent 10 dk"></textarea>
+              </div>
+              <div class="field">
+                <label>Havalimanı VIP Transfer (Havalimanı, Araç, Tek Yön Ücret)</label>
+                <textarea data-bind="location.transfer" placeholder="Örn: Antalya Havalimanı VIP Vito (1-6 kişi) tek yön 2.800 TL, 24 saat önceden rezervasyon"></textarea>
+              </div>
+              <div class="field">
+                <label>Toplu Taşıma ile Geliş (Dolmuş / HAVAŞ / Otobüs)</label>
+                <textarea data-bind="location.public_transport" placeholder="Örn: Otogardan her 20 dk'da sahil dolmuşu geçer, otelin 100 m önünde indirir"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== ADIM 5: ETKİNLİKLER & BOT ==================== -->
+        <section class="step-pane" data-step="4">
+          <div class="card">
+            <div class="card-header">
+              <h2>5️⃣ Özel Gün Etkinlikleri, Toplantı ve Bot Tercihleri</h2>
+              <p>Otelinizde özel gün programı olan tarihleri işaretleyip detaylarını yazın; olmayanları kapalı bırakın (bot o tarihlerde dürüstçe program olmadığını söyler).</p>
+            </div>
+
+            <div id="eventsContainer"></div>
+            <button type="button" class="btn-add" onclick="addCustomEvent()">+ Başka Bir Özel Gün / Etkinlik Ekle</button>
+
+            <div class="section-divider">🎤 Toplantı, Düğün & Özel Organizasyonlar</div>
+            <div class="field">
+              <label>Toplantı Salonu / Düğün / Nişan Alanı Bilgisi (Varsa)</label>
+              <textarea data-bind="meetings.details" placeholder="Örn: 60 kişilik toplantı salonu, 150 kişilik sahil düğün alanı; teklifler satış ekibine yönlendirilir."></textarea>
+            </div>
+
+            <div class="section-divider">🤖 Yapay Zekâ Üslubu ve Kırmızı Çizgiler</div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Botun Konuşma Tonu</label>
+                <select data-bind="bot_prefs.tone">
+                  <option value="Sıcak, samimi ve güven veren butik otel tonu">Sıcak, samimi ve güven veren butik otel tonu</option>
+                  <option value="Dengeli, nazik ve profesyonel">Dengeli, nazik ve profesyonel</option>
+                  <option value="Daha resmi ve kurumsal (5 yıldız üslubu)">Daha resmi ve kurumsal (5 yıldız üslubu)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Pazarlık / İndirim Sorulursa Nasıl Davransın?</label>
+                <input type="text" data-bind="bot_prefs.bargaining" placeholder="Örn: İndirim yapmadan yetkiliye devretsin / 5+ gecede %10 desin" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Mutlaka Canlı Personele Devredilecek Ek Durumlar</label>
+                <textarea data-bind="bot_prefs.extra_escalations" placeholder="Standart: Şikâyet, arıza, pazarlık, 20+ grup, aranma talebi. Eklemek istedikleriniz varsa yazın."></textarea>
+              </div>
+              <div class="field">
+                <label>Botun ASLA Söylememesi Gerekenler (Kırmızı Çizgiler)</label>
+                <textarea data-bind="bot_prefs.red_lines" placeholder="Örn: Kesin oda numarası sözü vermesin, kapalı olan SPA'yı var demesin..."></textarea>
+              </div>
+            </div>
+
+            <div class="section-divider">💬 Resepsiyonun En Sık Cevapladığı Otele Özel Sorular</div>
+            <div id="faqContainer"></div>
+            <button type="button" class="btn-add" onclick="addFaq()">+ Sık Sorulan Soru Ekle</button>
+          </div>
+        </section>
+
+        <!-- ==================== ADIM 6: FOTOĞRAFLAR & GÖNDER ==================== -->
+        <section class="step-pane" data-step="5">
+          <div class="card">
+            <div class="card-header">
+              <h2>6️⃣ Fotoğraflar, Fiyat Dosyaları ve Gönderim</h2>
+              <p>Fotoğraflarınızı isterseniz tek bir Google Drive / WeTransfer linkiyle paylaşabilir, isterseniz doğrudan aşağıdan yükleyebilirsiniz.</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>Google Drive / WeTransfer / Dropbox Fotoğraf Klasörü Linki</label>
+                <input type="url" data-bind="media.drive_link" placeholder="https://drive.google.com/drive/folders/..." />
+                <span class="hint">Çok sayıda fotoğrafınız varsa en pratik yol budur (linki "bağlantıya sahip herkes görüntüleyebilir" yapın).</span>
+              </div>
+              <div class="field">
+                <label>Fiyat Listesi / Menü / Broşür Linki (Varsa)</label>
+                <input type="url" data-bind="media.docs_link" placeholder="https://..." />
+                <span class="hint">Sezonluk fiyat tablonuz veya restoran menünüz varsa buraya bırakabilirsiniz.</span>
+              </div>
+            </div>
+
+            <div class="section-divider">📸 Doğrudan Fotoğraf Yükle (Opsiyonel — Maks. 25 Fotoğraf)</div>
+            <div class="upload-box">
+              <div class="grid-3">
+                <div class="field" style="margin-bottom:0;">
+                  <label>Kategori</label>
+                  <select id="photoCategory">
+                    <option value="rooms">🛏️ Odalar</option>
+                    <option value="beach_pool">🏖️ Plaj & Havuz</option>
+                    <option value="dining">🍽️ Restoran & Kahvaltı</option>
+                    <option value="spa">🧖 SPA & Hamam</option>
+                    <option value="exterior">🏨 Dış Mekân & Bahçe</option>
+                    <option value="events">🎉 Etkinlik & Özel Günler</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label>Oda / Alan Etiketi (Opsiyonel)</label>
+                  <input type="text" id="photoLabel" placeholder="Örn: Deluxe Deniz Oda" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label>Fotoğraf Seç (Çoklu Seçilebilir)</label>
+                  <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotos(this)" />
+                </div>
+              </div>
+              <div class="hint" style="margin-top:8px;">Fotoğraflar yüklenmeden önce otomatik olarak hızlı ve net web boyutuna sıkıştırılır.</div>
+              <div class="photo-grid" id="photoGrid"></div>
+            </div>
+
+            <div id="accessCodeWrap" style="display:none; margin-top:18px;">
+              <div class="field">
+                <label>Kurulum Erişim Kodu <span class="req">*</span></label>
+                <input type="password" id="accessCodeInput" placeholder="Size iletilen kurulum kodunu girin" />
+              </div>
+            </div>
+
+            <div class="section-divider">📝 Eklemek İstediğiniz Son Notlar</div>
+            <div class="field">
+              <textarea data-bind="extra_notes" placeholder="Kurulum ekibimizin bilmesini istediğiniz başka bir detay varsa buraya yazabilirsiniz."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Alt Navigasyon -->
+        <div class="nav-bar">
+          <button type="button" class="btn btn-secondary" id="prevBtn" onclick="moveStep(-1)">← Önceki Adım</button>
+          <div style="font-size:13px; color:var(--subtle); font-weight:600;" id="stepCounter">Adım 1 / 6</div>
+          <div>
+            <button type="button" class="btn btn-primary" id="nextBtn" onclick="moveStep(1)">Sonraki Adım →</button>
+            <button type="button" class="btn btn-success" id="submitBtn" style="display:none;" onclick="submitForm()">✅ Kurulum Bilgilerini Gönder</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Başarı Ekranı -->
+    <section class="success-screen" id="successScreen">
+      <div class="success-icon">✓</div>
+      <h2>Kurulum Bilgileriniz Bize Ulaştı!</h2>
+      <p id="successDetail">
+        Teşekkürler! Tüm bilgileriniz güvenle kaydedildi ve kurulum ekibimize anında iletildi.
+        En kısa sürede otelinize özel AI DM asistanınızı hazırlayıp test linkinizi paylaşacağız.
+      </p>
+      <div class="submission-code" id="submissionCode">KRL-...</div>
+      <div class="success-actions">
+        <button type="button" class="btn btn-primary" onclick="downloadBackupJson()">📥 Kendi Yedeğimi İndir (JSON)</button>
+        <button type="button" class="btn btn-secondary" onclick="startFresh()">Yeni Form Doldur</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "otel_ai_kurulum_draft_v1";
+    const REQUIRE_ACCESS_CODE = __REQUIRE_ACCESS_CODE__;
+    const TOTAL_STEPS = 6;
+
+    const DEFAULT_EVENTS = [
+      { id: "yilbasi", name: "🎄 Yılbaşı Gala Gecesi (31 Aralık – 1 Ocak)", enabled: false, details: "", pricing: "" },
+      { id: "sevgililer", name: "💘 14 Şubat Sevgililer Günü", enabled: false, details: "", pricing: "" },
+      { id: "kadinlar", name: "🌷 8 Mart Dünya Kadınlar Günü", enabled: false, details: "", pricing: "" },
+      { id: "bayramlar", name: "🌙 Ramazan & Kurban Bayramı Programları", enabled: false, details: "", pricing: "" },
+      { id: "23_nisan", name: "🪁 23 Nisan Çocuk Bayramı", enabled: false, details: "", pricing: "" },
+      { id: "19_mayis", name: "🔥 19 Mayıs & Yaz Açılışı", enabled: false, details: "", pricing: "" },
+      { id: "yaz_geceleri", name: "🎬 Yaz Haftalık Etkinlikleri (Sinema, Caz, Yoga vb.)", enabled: false, details: "", pricing: "" },
+      { id: "milli_bayram", name: "🇹🇷 30 Ağustos / 29 Ekim Kutlamaları", enabled: false, details: "", pricing: "" },
+      { id: "ozel_kutlama", name: "💍 Kişiye Özel Organizasyon (Evlilik Teklifi, Özel Masa)", enabled: false, details: "", pricing: "" }
+    ];
+
+    let currentStep = 0;
+    let uploadedPhotos = []; // bellekte tutulur (localStorage limitini doldurmamak için)
+    let lastSubmittedJson = null;
+
+    let state = {
+      fields: {},
+      checks: {},
+      rooms: [
+        { name: "", count: "", size_m2: "", max_adults: "", max_total: "", bed_setup: "", view: "", jacuzzi: "Yok", bathroom_notes: "", price_hint: "" },
+        { name: "", count: "", size_m2: "", max_adults: "", max_total: "", bed_setup: "", view: "", jacuzzi: "Yok", bathroom_notes: "", price_hint: "" }
+      ],
+      events: JSON.parse(JSON.stringify(DEFAULT_EVENTS)),
+      faqs: [
+        { q: "", a: "" },
+        { q: "", a: "" },
+        { q: "", a: "" }
+      ]
+    };
+
+    if (REQUIRE_ACCESS_CODE) {
+      document.getElementById("accessCodeWrap").style.display = "block";
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state = {
+            fields: parsed.fields || {},
+            checks: parsed.checks || {},
+            rooms: Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : state.rooms,
+            events: Array.isArray(parsed.events) && parsed.events.length ? parsed.events : state.events,
+            faqs: Array.isArray(parsed.faqs) && parsed.faqs.length ? parsed.faqs : state.faqs
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById("saveIndicator");
+        const t = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+        el.textContent = "💾 Taslak kaydedildi (" + t + ")";
+      } catch (e) {}
+    }
+
+    function clearDraft() {
+      if (!confirm("Formdaki tüm yazılanlar temizlensin mi?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function bindStaticInputs() {
+      document.querySelectorAll("[data-bind]").forEach(el => {
+        const key = el.getAttribute("data-bind");
+        if (state.fields[key] !== undefined) el.value = state.fields[key];
+        const handler = () => { state.fields[key] = el.value; saveDraft(); };
+        el.addEventListener("input", handler);
+        el.addEventListener("change", handler);
+      });
+
+      document.querySelectorAll("[data-check]").forEach(el => {
+        const key = el.getAttribute("data-check");
+        const arr = state.checks[key] || [];
+        el.checked = arr.includes(el.value);
+        el.addEventListener("change", () => {
+          const cur = new Set(state.checks[key] || []);
+          if (el.checked) cur.add(el.value); else cur.delete(el.value);
+          state.checks[key] = Array.from(cur);
+          saveDraft();
+        });
+      });
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderRooms() {
+      const wrap = document.getElementById("roomsContainer");
+      wrap.innerHTML = state.rooms.map((r, i) => `
+        <div class="repeat-card">
+          <div class="repeat-card-head">
+            <div class="repeat-card-title">🛏️ Oda Tipi ${i + 1}${r.name ? " — " + esc(r.name) : ""}</div>
+            ${state.rooms.length > 1 ? `<button type="button" class="btn-remove" onclick="removeRoom(${i})">Kaldır</button>` : ""}
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Oda Adı</label>
+              <input type="text" value="${esc(r.name)}" oninput="updateRoom(${i}, 'name', this.value)" placeholder="Örn: Deluxe Deniz Manzaralı" />
+            </div>
+            <div class="field">
+              <label>Adet ve Büyüklük (m²)</label>
+              <input type="text" value="${esc(r.count)}" oninput="updateRoom(${i}, 'count', this.value)" placeholder="Örn: 10 adet / 30 m²" />
+            </div>
+            <div class="field">
+              <label>Maks. Kapasite</label>
+              <input type="text" value="${esc(r.max_total)}" oninput="updateRoom(${i}, 'max_total', this.value)" placeholder="Örn: 2 yetişkin + 1 çocuk" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Yatak Düzeni</label>
+              <input type="text" value="${esc(r.bed_setup)}" oninput="updateRoom(${i}, 'bed_setup', this.value)" placeholder="Örn: 1 King yatak + açılır sofa" />
+            </div>
+            <div class="field">
+              <label>Manzara & Balkon/Teras</label>
+              <input type="text" value="${esc(r.view)}" oninput="updateRoom(${i}, 'view', this.value)" placeholder="Örn: Doğrudan deniz manzaralı balkon" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label>Bu Odada Jakuzi Var mı?</label>
+              <select onchange="updateRoom(${i}, 'jacuzzi', this.value)">
+                <option value="Yok" ${r.jacuzzi === "Yok" ? "selected" : ""}>Yok (Duşakabin / Küvet)</option>
+                <option value="Evet — Oda İçi Jakuzi" ${r.jacuzzi === "Evet — Oda İçi Jakuzi" ? "selected" : ""}>Evet — Oda İçi Jakuzi</option>
+                <option value="Evet — Teras / Balkon Jakuzi" ${r.jacuzzi === "Evet — Teras / Balkon Jakuzi" ? "selected" : ""}>Evet — Teras / Balkon Jakuzi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Banyo & Özel Donanım</label>
+              <input type="text" value="${esc(r.bathroom_notes)}" oninput="updateRoom(${i}, 'bathroom_notes', this.value)" placeholder="Örn: Yağmur duşu, Nespresso, şömine" />
+            </div>
+            <div class="field">
+              <label>Ortalama Gecelik Fiyat (Opsiyonel)</label>
+              <input type="text" value="${esc(r.price_hint)}" oninput="updateRoom(${i}, 'price_hint', this.value)" placeholder="Örn: 4.800 TL (2 kişi BB)" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateRoom(i, field, val) {
+      state.rooms[i][field] = val;
+      saveDraft();
+    }
+    function addRoom() {
+      state.rooms.push({ name: "", count: "", size_m2: "", max_adults: "", max_total: "", bed_setup: "", view: "", jacuzzi: "Yok", bathroom_notes: "", price_hint: "" });
+      renderRooms();
+      saveDraft();
+    }
+    function removeRoom(i) {
+      state.rooms.splice(i, 1);
+      renderRooms();
+      saveDraft();
+    }
+
+    function renderEvents() {
+      const wrap = document.getElementById("eventsContainer");
+      wrap.innerHTML = state.events.map((ev, i) => `
+        <div class="repeat-card">
+          <div class="event-toggle-row">
+            <div class="repeat-card-title">${ev.custom ? `<input type="text" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-weight:700;" value="${esc(ev.name)}" oninput="updateEvent(${i}, 'name', this.value)" placeholder="Özel gün adı (Örn: Anneler Günü)" />` : esc(ev.name)}</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <label class="toggle-label">
+                <input type="checkbox" ${ev.enabled ? "checked" : ""} onchange="toggleEvent(${i}, this.checked)" />
+                Etkinliğimiz Var
+              </label>
+              ${ev.custom ? `<button type="button" class="btn-remove" onclick="removeEvent(${i})">Sil</button>` : ""}
+            </div>
+          </div>
+          <div class="event-body ${ev.enabled ? "" : "hidden"}">
+            <div class="grid-2">
+              <div class="field" style="margin-bottom:0;">
+                <label>Program İçeriği, Saat ve Mekân</label>
+                <textarea oninput="updateEvent(${i}, 'details', this.value)" placeholder="Örn: 20:00–01:00 terasta gala menüsü, canlı orkestra, çocuk atölyesi...">${esc(ev.details)}</textarea>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Ücretlendirme (Konaklayan / Dış Misafir / Çocuk)</label>
+                <textarea oninput="updateEvent(${i}, 'pricing', this.value)" placeholder="Örn: Konaklayanlara ücretsiz / Gala kişi başı 2.950 TL, dışarıdan 3.450 TL">${esc(ev.pricing)}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleEvent(i, checked) {
+      state.events[i].enabled = checked;
+      renderEvents();
+      saveDraft();
+    }
+    function updateEvent(i, field, val) {
+      state.events[i][field] = val;
+      saveDraft();
+    }
+    function addCustomEvent() {
+      state.events.push({ id: "custom_" + Date.now(), name: "", enabled: true, custom: true, details: "", pricing: "" });
+      renderEvents();
+      saveDraft();
+    }
+    function removeEvent(i) {
+      state.events.splice(i, 1);
+      renderEvents();
+      saveDraft();
+    }
+
+    function renderFaqs() {
+      const wrap = document.getElementById("faqContainer");
+      wrap.innerHTML = state.faqs.map((f, i) => `
+        <div class="repeat-card">
+          <div class="repeat-card-head">
+            <div class="repeat-card-title">Soru ${i + 1}</div>
+            ${state.faqs.length > 1 ? `<button type="button" class="btn-remove" onclick="removeFaq(${i})">Kaldır</button>` : ""}
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label>Misafirin Sorduğu Soru</label>
+              <input type="text" value="${esc(f.q)}" oninput="updateFaq(${i}, 'q', this.value)" placeholder="Örn: Deniz taşlık mı, bebek arabasıyla iniliyor mu?" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Otelinizin Net Cevabı</label>
+              <input type="text" value="${esc(f.a)}" oninput="updateFaq(${i}, 'a', this.value)" placeholder="Örn: İnce kum plajdır ve bahçeden düz rampa ile inilir." />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateFaq(i, field, val) { state.faqs[i][field] = val; saveDraft(); }
+    function addFaq() { state.faqs.push({ q: "", a: "" }); renderFaqs(); saveDraft(); }
+    function removeFaq(i) { state.faqs.splice(i, 1); renderFaqs(); saveDraft(); }
+
+    /* Client-Side Fotoğraf Sıkıştırma */
+    function compressImage(file, maxSide = 1400, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+              else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const CAT_NAMES = {
+      rooms: "Odalar", beach_pool: "Plaj/Havuz", dining: "Restoran",
+      spa: "SPA", exterior: "Dış Mekân", events: "Etkinlik"
+    };
+
+    async function handlePhotos(input) {
+      const files = Array.from(input.files || []);
+      const category = document.getElementById("photoCategory").value;
+      const label = document.getElementById("photoLabel").value.trim();
+
+      for (const f of files) {
+        if (uploadedPhotos.length >= 25) {
+          alert("Doğrudan en fazla 25 fotoğraf yükleyebilirsiniz. Daha fazlası için Google Drive linki kullanın.");
+          break;
+        }
+        try {
+          const dataUrl = await compressImage(f);
+          uploadedPhotos.push({
+            category,
+            label,
+            filename: f.name.replace(/\.[^.]+$/, "") + ".jpg",
+            data_url: dataUrl
+          });
+        } catch (err) {
+          console.warn("Görsel sıkıştırılamadı:", f.name, err);
+        }
+      }
+      input.value = "";
+      renderPhotoGrid();
+    }
+
+    function removePhoto(idx) {
+      uploadedPhotos.splice(idx, 1);
+      renderPhotoGrid();
+    }
+
+    function renderPhotoGrid() {
+      const grid = document.getElementById("photoGrid");
+      grid.innerHTML = uploadedPhotos.map((p, i) => `
+        <div class="photo-tile">
+          <button type="button" class="photo-del" onclick="removePhoto(${i})">×</button>
+          <img src="${p.data_url}" alt="${esc(p.filename)}" />
+          <div class="photo-meta">${esc(CAT_NAMES[p.category] || p.category)}${p.label ? " · " + esc(p.label) : ""}</div>
+        </div>
+      `).join("");
+    }
+
+    /* Adım Geçişi */
+    function goStep(idx) {
+      currentStep = Math.max(0, Math.min(TOTAL_STEPS - 1, idx));
+      document.querySelectorAll(".step-pane").forEach(p => {
+        p.classList.toggle("active", Number(p.getAttribute("data-step")) === currentStep);
+      });
+      document.querySelectorAll(".step-tab").forEach((t, i) => {
+        t.classList.toggle("active", i === currentStep);
+      });
+      document.getElementById("progressFill").style.width = (((currentStep + 1) / TOTAL_STEPS) * 100) + "%";
+      document.getElementById("stepCounter").textContent = `Adım ${currentStep + 1} / ${TOTAL_STEPS}`;
+      document.getElementById("prevBtn").style.visibility = currentStep === 0 ? "hidden" : "visible";
+      document.getElementById("nextBtn").style.display = currentStep === TOTAL_STEPS - 1 ? "none" : "inline-block";
+      document.getElementById("submitBtn").style.display = currentStep === TOTAL_STEPS - 1 ? "inline-block" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function moveStep(delta) { goStep(currentStep + delta); }
+
+    function showError(msg) {
+      const el = document.getElementById("errorBanner");
+      if (!msg) { el.className = "alert-box"; el.textContent = ""; return; }
+      el.className = "alert-box error";
+      el.textContent = msg;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildStructuredPayload() {
+      const out = {};
+      for (const [k, v] of Object.entries(state.fields)) {
+        const parts = k.split(".");
+        if (parts.length === 2) {
+          out[parts[0]] = out[parts[0]] || {};
+          out[parts[0]][parts[1]] = (v || "").trim();
+        } else {
+          out[k] = (v || "").trim();
+        }
+      }
+      for (const [k, arr] of Object.entries(state.checks)) {
+        const parts = k.split(".");
+        if (parts.length === 2) {
+          out[parts[0]] = out[parts[0]] || {};
+          out[parts[0]][parts[1]] = arr;
+        }
+      }
+      out.rooms = state.rooms.filter(r => Object.values(r).some(x => String(x || "").trim() && x !== "Yok"));
+      out.special_events = state.events.map(e => ({
+        id: e.id, name: e.name, enabled: !!e.enabled,
+        details: (e.details || "").trim(),
+        pricing: (e.pricing || "").trim()
+      }));
+      out.custom_faq = state.faqs.filter(f => (f.q || "").trim() || (f.a || "").trim());
+      out.uploaded_photos = uploadedPhotos;
+      if (REQUIRE_ACCESS_CODE) {
+        out.access_code = (document.getElementById("accessCodeInput").value || "").trim();
+      }
+      return out;
+    }
+
+    async function submitForm() {
+      showError("");
+      const payload = buildStructuredPayload();
+      const hotelName = (payload.identity && payload.identity.hotel_name) || "";
+      const contact = (payload.identity && payload.identity.contact_person) || "";
+
+      if (!hotelName || !contact) {
+        goStep(0);
+        showError("Lütfen Adım 1'de Otelin Resmi Adı ve Yetkili Ad Soyad alanlarını doldurun.");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Gönderiliyor...";
+
+      try {
+        const res = await fetch("/api/kurulum", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showError(data.detail || "Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin.");
+          btn.disabled = false;
+          btn.textContent = "✅ Kurulum Bilgilerini Gönder";
+          return;
+        }
+
+        lastSubmittedJson = data.clean_data || payload;
+        localStorage.removeItem(STORAGE_KEY);
+        document.getElementById("wizardWrap").style.display = "none";
+        document.getElementById("submissionCode").textContent = "Kayıt No: " + data.submission_id;
+        document.getElementById("successDetail").textContent =
+          `${data.hotel_name} için kurulum bilgileriniz` +
+          (data.photo_count ? ` ve ${data.photo_count} adet fotoğrafınız` : "") +
+          ` başarıyla alındı ve kurulum ekibimize iletildi. En kısa sürede asistanınızı hazırlayıp size döneceğiz.`;
+        document.getElementById("successScreen").classList.add("visible");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        showError("Bağlantı hatası oluştu. İnternetinizi kontrol edip tekrar deneyin.");
+        btn.disabled = false;
+        btn.textContent = "✅ Kurulum Bilgilerini Gönder";
+      }
+    }
+
+    function downloadBackupJson() {
+      if (!lastSubmittedJson) return;
+      const blob = new Blob([JSON.stringify(lastSubmittedJson, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "otel_kurulum_bilgileri.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function startFresh() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    // Başlat
+    loadDraft();
+    bindStaticInputs();
+    renderRooms();
+    renderEvents();
+    renderFaqs();
+    goStep(0);
+  </script>
+</body>
+</html>

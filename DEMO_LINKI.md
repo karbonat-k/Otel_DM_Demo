@@ -5,6 +5,7 @@
 Artık bilgisayarınız kapalı olsa dahi tüm dünyadan ve cep telefonlarından erişilebilen resmi bulut adresiniz:
 
 👉 **Canlı Web Demo Linki:** [https://web-production-286534b5.up.railway.app/](https://web-production-286534b5.up.railway.app/)  
+👉 **Otel Kurulum Bilgi Formu (Anlaşma Sonrası):** [https://web-production-286534b5.up.railway.app/kurulum](https://web-production-286534b5.up.railway.app/kurulum)  
 👉 **Canlı Sağlık Kontrolü (Health):** [https://web-production-286534b5.up.railway.app/health](https://web-production-286534b5.up.railway.app/health)
 
 ---

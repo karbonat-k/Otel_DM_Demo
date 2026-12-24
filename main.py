@@ -2,6 +2,8 @@
 
 Endpoint'ler:
   GET  /health      — sağlık kontrolü
+  GET  /kurulum     — anlaşma sonrası otel bilgi & fotoğraf toplama portalı
+  POST /api/kurulum — kurulum formu kaydı + Telegram'a JSON & fotoğraf ZIP teslimi
   POST /price       — müsaitlik + konaklama fiyatı
   POST /chat        — doğrudan senkron sohbet ucu (Web demo ekranı ve testler için)
   POST /webhook     — ManyChat'ten gelen Instagram/WhatsApp/Facebook mesajları
@@ -84,6 +86,38 @@ def demo_page() -> str:
     if html_path.exists():
         return html_path.read_text(encoding="utf-8")
     return "<h1>Otel DM Demo Servisi Aktif</h1>"
+
+
+@app.get("/kurulum", response_class=HTMLResponse)
+def onboarding_page() -> str:
+    html_path = Path(__file__).resolve().parent / "onboarding_ui.html"
+    if not html_path.exists():
+        raise HTTPException(status_code=404, detail="Kurulum sayfası bulunamadı.")
+    require_code = "true" if (os.getenv("ONBOARDING_ACCESS_CODE") or "").strip() else "false"
+    return html_path.read_text(encoding="utf-8").replace("__REQUIRE_ACCESS_CODE__", require_code)
+
+
+@app.post("/api/kurulum")
+async def submit_onboarding(request: Request) -> dict:
+    import onboarding
+
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="Geçersiz JSON verisi.")
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Geçersiz form verisi.")
+
+    if not onboarding.check_access_code(payload.get("access_code")):
+        raise HTTPException(status_code=401, detail="Kurulum erişim kodu hatalı.")
+
+    try:
+        return onboarding.process_submission(payload)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        log.exception("Kurulum formu işleme hatası: %s", e)
+        raise HTTPException(status_code=500, detail="Form işlenirken sunucu hatası oluştu.")
 
 
 @app.get("/health")
