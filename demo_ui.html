@@ -453,7 +453,10 @@
       background: rgba(18, 18, 18, 0.95);
       border-top: 1px solid #1f1f23;
       scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
     }
+    .quick-chips-scroller.dragging { cursor: grabbing; }
     .quick-chips-scroller::-webkit-scrollbar { display: none; }
     .chip {
       background: #24242a;
@@ -821,7 +824,48 @@
     }
 
     function sendQuick(text) {
+      if (chipDragged) {
+        chipDragged = false;
+        return;
+      }
       sendMessage(text);
+    }
+
+    /* Bilgisayarda fare tekerleği ve sürükleyerek yatay çip kaydırma */
+    const chipsEl = document.querySelector(".quick-chips-scroller");
+    let chipDragged = false;
+    if (chipsEl) {
+      chipsEl.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          chipsEl.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      let isDown = false;
+      let startX = 0;
+      let startScroll = 0;
+      chipsEl.addEventListener("mousedown", (e) => {
+        isDown = true;
+        chipDragged = false;
+        startX = e.pageX - chipsEl.offsetLeft;
+        startScroll = chipsEl.scrollLeft;
+        chipsEl.classList.add("dragging");
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        const x = e.pageX - chipsEl.offsetLeft;
+        const walk = x - startX;
+        if (Math.abs(walk) > 5) {
+          chipDragged = true;
+          chipsEl.scrollLeft = startScroll - walk;
+        }
+      });
+      window.addEventListener("mouseup", () => {
+        if (!isDown) return;
+        isDown = false;
+        chipsEl.classList.remove("dragging");
+      });
     }
 
     async function resetChat() {
