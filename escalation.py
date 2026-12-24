@@ -34,9 +34,8 @@ TOOL_SCHEMA = {
             "(1) Misafir açıkça bir insanla / yetkiliyle / resepsiyonla görüşmek isterse veya "
             "telefon numarasını bırakıp aranmak isterse; "
             "(2) Şikâyet, öfke, mağduriyet veya odada acil teknik sorun (klima, su, temizlik vb.) varsa; "
-            "(3) Özel indirim pazarlığı, 20+ kişilik grup/düğün/toplantı teklifi veya botun bilgi "
-            "tabanında olmayan kritik bir talep varsa. "
-            "Sıradan fiyat, müsaitlik veya genel bilgi sorularında ÇAĞIRMA."
+            "(3) 20+ kişilik grup/düğün/toplantı teklifi veya botun bilgi tabanında olmayan kritik bir özel organizasyon talebi varsa. "
+            "Sıradan fiyat, müsaitlik, indirim/pazarlık sorusu (6 gece üzeri %10 indirim kuralı vardır) veya genel bilgi sorularında ÇAĞIRMA."
         ),
         "parameters": {
             "type": "object",

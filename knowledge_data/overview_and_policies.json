@@ -43,6 +43,7 @@
       "note": "Anlaşmalı banka kredi kartlarına vade farksız 3 taksit imkânı mevcuttur."
     },
     "cancellation_policy": "Giriş tarihine 7 gün kalaya kadar yapılan iptallerde %100 ücretsiz iade yapılır. 7 günden az kalan iptallerde ilk gece ücreti kesilir veya tarih değişikliği hakkı tanınır.",
+    "discount_policy": "6 gece üzeri konaklamalarda %10 indirim uygulanmaktadır.",
     "policies": {
       "alkol": "Tesisimizin teras restoranında ve plaj barında alkollü ve alkolsüz içecek servisi mevcuttur.",
       "pets_allowed": true,
@@ -72,6 +73,10 @@
     {
       "q": "İptal koşulları nedir?",
       "a": "Girişe 7 gün kalaya kadar yapılan iptallerde kesintisiz tam iade yapıyoruz. Daha yakın tarihlerde ise ücretsiz tarih değişikliği konusunda yardımcı oluyoruz."
+    },
+    {
+      "q": "Fiyatta indirim yapıyor musunuz?",
+      "a": "6 gece üzeri konaklamalarda %10 indirim uyguluyoruz."
     }
   ]
 }

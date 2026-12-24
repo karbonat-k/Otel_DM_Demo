@@ -194,6 +194,9 @@ def _price_single_room_type(rt: dict, d1: date, d2: date, room_req: dict) -> dic
     bb_total = round(bb_total / 50.0) * 50.0
     hb_add = nights * (adults * _HB_SUPPLEMENT_PER_ADULT + paid_children * _HB_SUPPLEMENT_PER_PAID_CHILD)
     hb_total = round((bb_total + hb_add) / 50.0) * 50.0
+    if nights > 6:
+        bb_total = round((bb_total * 0.90) / 50.0) * 50.0
+        hb_total = round((hb_total * 0.90) / 50.0) * 50.0
 
     boards = [
         {
@@ -277,7 +280,8 @@ def _msg_available(checkin: str, checkout: str, rooms: list[dict], nights: int, 
         rows = [f"- {name}: {format_try(total)}" for total, name in entries]
         blocks.append(f"{heading}:\n" + "\n".join(rows))
 
-    footer = f"({nights} gecelik tüm vergiler dahil oda toplam fiyatlarıdır.)"
+    discount_note = " — 6 gece üzeri %10 indirim uygulanmıştır" if nights > 6 else ""
+    footer = f"({nights} gecelik tüm vergiler dahil oda toplam fiyatlarıdır{discount_note}.)"
     return head + "\n\n" + "\n\n".join(blocks) + "\n\n" + footer
 
 
