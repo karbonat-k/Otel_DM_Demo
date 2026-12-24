@@ -538,7 +538,7 @@
         Otelci Test & Sunum Seti
       </div>
       <h2>AI Satış Paneli</h2>
-      <p>Otel sahiplerinin en çok merak ettiği 16 kritik misafir senaryosunu aşağıdan tek tıkla test edebilirsiniz:</p>
+      <p>Otel sahiplerinin en çok merak ettiği 20 kritik misafir senaryosunu aşağıdan tek tıkla test edebilirsiniz:</p>
 
       <div class="quick-list">
 
@@ -599,7 +599,26 @@
           <span>🚐 Havalimanı VIP Transfer</span>Çukurova Havalimanı transferiniz var mı?
         </button>
 
-        <!-- Kategori 4: Yabancı Dil & Satış Devri (Kritik AI Gücü) -->
+        <!-- Kategori 4: Özel Günler & Etkinlik Takvimi -->
+        <div class="category-title">🎉 Özel Gün & Etkinlik Planları</div>
+
+        <button class="q-btn" onclick="sendQuick('Yılbaşı için etkinlik veya gala planınız var mı? Ücreti nedir?')">
+          <span>🎄 Yılbaşı Gala Gecesi</span>Yılbaşı için etkinlik planınız var mı?
+        </button>
+
+        <button class="q-btn" onclick="sendQuick('14 Şubat Sevgililer Günü için özel bir akşam yemeği veya programınız var mı?')">
+          <span>💘 14 Şubat Sevgililer Günü</span>Sevgililer Günü için özel bir programınız var mı?
+        </button>
+
+        <button class="q-btn" onclick="sendQuick('23 Nisan veya yaz aylarında otelde çocuklar ve yetişkinler için hangi etkinlikler oluyor?')">
+          <span>🪁 23 Nisan & Yaz Etkinlikleri</span>23 Nisan ve yaz sezonunda hangi etkinlikler var?
+        </button>
+
+        <button class="q-btn" onclick="sendQuick('12 Kasım için özel bir etkinliğiniz var mı?')">
+          <span>🗓️ Etkinlik Olmayan Tarih Testi</span>12 Kasım için özel bir etkinliğiniz var mı?
+        </button>
+
+        <!-- Kategori 5: Yabancı Dil & Satış Devri (Kritik AI Gücü) -->
         <div class="category-title">🌍 Çok Dilli Satış & Kriz Yönetimi</div>
 
         <button class="q-btn" onclick="sendQuick('Hello! Do you have a sea view room for 2 adults from June 18 to June 20?')">
@@ -680,6 +699,9 @@
 
       <!-- Mobilde Yatay Kayan Hızlı Senaryo Çipleri -->
       <div class="quick-chips-scroller">
+        <div class="chip" onclick="sendQuick('Yılbaşı için etkinlik planınız var mı?')">🎄 Yılbaşı Etkinliği</div>
+        <div class="chip" onclick="sendQuick('14 Şubat Sevgililer Günü programınız nedir?')">💘 14 Şubat Gala</div>
+        <div class="chip" onclick="sendQuick('Yaz aylarında otelde hangi etkinlikler oluyor?')">🎬 Yaz Etkinlikleri</div>
         <div class="chip" onclick="sendQuick('18-20 Haziran 2 yetişkin oda fiyatı nedir?')">💰 18-20 Haziran Fiyat</div>
         <div class="chip" onclick="sendQuick('Jakuzili odanızın fotoğraflarını görebilir miyim?')">📸 Jakuzili Oda Fotoğrafı</div>
         <div class="chip" onclick="sendQuick('15-16 Ağustos 2 yetişkin yer var mı?')">🔄 15 Ağustos (Dolu Testi)</div>

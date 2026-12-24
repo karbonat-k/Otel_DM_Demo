@@ -11,6 +11,8 @@ from datetime import date, datetime, timezone
 
 _FIXED = [
     (1, 1, "Yılbaşı"),
+    (2, 14, "14 Şubat Sevgililer Günü"),
+    (3, 8, "8 Mart Dünya Kadınlar Günü"),
     (4, 23, "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı"),
     (5, 1, "1 Mayıs Emek ve Dayanışma Günü"),
     (5, 19, "19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramı"),
@@ -81,14 +83,19 @@ def get_holiday(name: str) -> str:
                 f"net tarihleri belirtin, müsaitlik ve fiyatı ona göre kontrol edeyim.")
 
     n = name.lower()
+    if any(k in n for k in ("yılbaşı", "yilbasi", "31 aralık", "31 aralik", "new year", "новый год", "silvester")):
+        eve_year = today.year if date(today.year, 12, 31) >= today else today.year + 1
+        return f"Yılbaşı Gecesi: 31 Aralık {eve_year} - 1 Ocak {eve_year + 1}."
+
     keys = {
-        "yılbaşı": (1, 1), "yilbasi": (1, 1),
+        "sevgililer": (2, 14), "14 şubat": (2, 14), "14 subat": (2, 14), "valentine": (2, 14),
+        "kadınlar": (3, 8), "kadinlar": (3, 8), "8 mart": (3, 8), "women": (3, 8),
         "23 nisan": (4, 23), "çocuk": (4, 23), "cocuk": (4, 23),
-        "1 mayıs": (5, 1), "emek": (5, 1),
-        "19 mayıs": (5, 19), "gençlik": (5, 19), "genclik": (5, 19),
+        "1 mayıs": (5, 1), "1 mayis": (5, 1), "emek": (5, 1),
+        "19 mayıs": (5, 19), "19 mayis": (5, 19), "gençlik": (5, 19), "genclik": (5, 19),
         "15 temmuz": (7, 15), "demokrasi": (7, 15),
-        "30 ağustos": (8, 30), "zafer": (8, 30),
-        "29 ekim": (10, 29), "cumhuriyet": (10, 29),
+        "30 ağustos": (8, 30), "30 agustos": (8, 30), "zafer": (8, 30),
+        "29 ekim": (10, 29), "cumhuriyet": (10, 29), "republic": (10, 29),
     }
     for kw, (mo, da) in keys.items():
         if kw in n:

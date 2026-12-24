@@ -14,6 +14,7 @@ _FILES = {
     "rooms_facilities": "rooms_and_facilities.json",
     "pools_spa_kids": "pools_spa_kids.json",
     "meetings_events": "meetings_events.json",
+    "special_events": "special_events.json",
     "location_transport": "location_transport.json",
     "dining": "dining__yeme_icme_canli_muzik.json",
     "transport_bus": "ulasim.json",
@@ -50,6 +51,10 @@ ROUTING_HINT = (
     "- rooms_facilities: oda tipleri (Standart, Deluxe Deniz Manzaralı, Aile Odası, Korykos Teras Suit, "
     "Engelsiz Oda), jakuzi, balkon, manzara, kapasite, tekne turu, dalış, kano, aktivite, temizlik.\n"
     "- meetings_events: toplantı salonu, Kilikiya salonu, seminer, butik düğün, nişan, grup konaklama.\n"
+    "- special_events: özel gün etkinlikleri ve yıllık etkinlik takvimi (Yılbaşı Galası / 31 Aralık, "
+    "14 Şubat Sevgililer Günü, 8 Mart Kadınlar Günü, Ramazan & Kurban Bayramı programları, 23 Nisan "
+    "Çocuk Şenliği, 19 Mayıs yaz açılışı, 30 Ağustos / 29 Ekim fener alayı galası, yaz geceleri sahil "
+    "sineması ve dolunay yoga, belirli bir tarihte etkinlik planı var mı, evlilik teklifi organizasyonu).\n"
     "- location_transport: konum, adres, Kızkalesi, Erdemli, Mersin, Adana, Çukurova Havalimanı (COV), "
     "VIP transfer, transfer ücreti, Cennet-Cehennem, Narlıkuyu mesafeleri.\n"
     "- transport_bus: dolmuş, minibüs, HAVAŞ, Mersin otogar veya Silifke'den toplu taşıma ile geliş.\n"
@@ -63,8 +68,8 @@ TOOL_SCHEMA = {
     "function": {
         "name": "get_hotel_info",
         "description": (
-            f"{CONFIG.hotel_name} hakkında bilgi (oda, plaj/havuz/spa, yeme-içme, toplantı, konum, "
-            "politika, ulaşım) almak için kullan. " + ROUTING_HINT
+            f"{CONFIG.hotel_name} hakkında bilgi (oda, plaj/havuz/spa, yeme-içme, özel gün etkinlikleri, "
+            "toplantı, konum, politika, ulaşım) almak için kullan. " + ROUTING_HINT
         ),
         "parameters": {
             "type": "object",

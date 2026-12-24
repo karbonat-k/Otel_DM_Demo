@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "hotel": "Korykos Boutique Hotel & Beach",
+    "version": "2026-demo-v2",
+    "lang": "tr",
+    "last_updated": "2026-12-24",
+    "note": "Korykos Boutique Hotel & Beach 12 ay açık olup yıl boyunca resmi tatiller, özel günler ve yaz sezonuna özel butik etkinlik programları düzenlemektedir."
+  },
+  "data": {
+    "general_policy": {
+      "reservation_required": "Özel gün gala yemekleri ve sınırlı kontenjanlı etkinlikler için ön rezervasyon gereklidir.",
+      "non_resident_guests": "Yılbaşı, 14 Şubat Sevgililer Günü, 8 Mart ve 23 Nisan etkinliklerimize kontenjan dahilinde konaklamasız dış misafirlerimiz de katılabilir; öncelik konaklayan misafirlerimize aittir.",
+      "private_celebrations": "Doğum günü ve evlilik yıl dönümü konaklamalarında önceden bilgi verilmesi halinde 2 kişilik kutlama pastası ve oda süslemesi ücretsizdir. Sahilde mum ışığında özel masa veya evlilik teklifi organizasyonu için 4.500 TL'den başlayan butik paketlerimiz mevcuttur.",
+      "unlisted_dates_note": "Takvimde özel bir gala bulunmayan tarihlerde, her Cuma ve Cumartesi akşamı (20:30 - 23:00) Olba Teras'ta ücretsiz canlı akustik müzik programımız devam eder; ayrıca talep üzerine kişiye özel kutlama organize edilebilir."
+    },
+    "special_day_events": [
+      {
+        "id": "yilbasi_galasi",
+        "name": "Yılbaşı Gala Gecesi & Yeni Yıl Brunch'ı",
+        "date_label": "31 Aralık gecesi – 1 Ocak",
+        "month_day": "12-31",
+        "venue": "Olba Teras Restoran (ısıtmalı kapalı cam teras, Kızkalesi manzaralı)",
+        "hours": "31 Aralık 20:00 - 01:30 | 1 Ocak Yeni Yıl Brunch'ı 09:00 - 13:00",
+        "highlights": [
+          "20:00'de sıcak şarap ve kanepe eşliğinde karşılama kokteyli",
+          "5 aşamalı özel Yılbaşı Gala Menüsü (Akdeniz meze tabağı, ara sıcak, kestaneli hindi tandır veya ızgara deniz levreği ana yemek seçimi, tatlı ve gece yarısı işkembe/mercimek çorbası)",
+          "Canlı akustik orkestra, fasıl ve gece yarısı sonrası DJ performansı",
+          "00:00'da şampanya ikramı ve sahilde dilek feneri etkinliği",
+          "1 Ocak sabahı 09:00 - 13:00 arası uzatılmış Yeni Yıl Brunch'ı (konaklayanlara dahil)"
+        ],
+        "pricing": {
+          "in_house_with_alcohol": "Konaklayan misafirlerimize limitsiz yerli alkollü/alkolsüz içecek dahil gala kişi başı 2.950 TL",
+          "in_house_non_alcoholic": "Konaklayan misafirlerimize alkolsüz gala menüsü kişi başı 2.150 TL",
+          "outside_guest": "Konaklamasız dış misafir gala katılımı kişi başı 3.450 TL (sınırlı kontenjan)",
+          "child_policy": "0-6 yaş çocuk ücretsiz (çocuk menüsü dahil), 7-11 yaş %50 indirimlidir."
+        },
+        "booking_note": "Yılbaşı döneminde oda fiyatına gala eklenir; 31 Aralık - 1 Ocak veya 2 gecelik paketler için ön rezervasyon önerilir."
+      },
+      {
+        "id": "sevgililer_gunu",
+        "name": "14 Şubat Sevgililer Günü — Kızkalesi'ne Karşı Romantik Gala",
+        "date_label": "14 Şubat",
+        "month_day": "02-14",
+        "venue": "Olba Teras Restoran",
+        "hours": "19:30 - 23:30",
+        "highlights": [
+          "Mum ışığında şefin 4 aşamalı romantik Akdeniz tadım menüsü",
+          "Canlı keman ve piyano dinletisi",
+          "Masaya gül ve çift başına 2 kadeh yerli şarap veya özel alkolsüz kokteyl ikramı",
+          "Konaklayan çiftlere ücretsiz romantik oda süslemesi, çilek-çikolata tabağı ve ertesi sabah odaya kahvaltı servisi"
+        ],
+        "pricing": {
+          "in_house_bb": "Oda + Kahvaltı konaklayan misafirlerimize kişi başı 1.650 TL",
+          "in_house_hb_upgrade": "Yarım Pansiyon konaklayan misafirlerimize ek fark kişi başı 900 TL",
+          "outside_guest": "Dışarıdan akşam yemeği katılımı çift başı 3.800 TL"
+        },
+        "booking_note": "Korykos Teras Suit (Jakuzili) bu tarihte hızla dolmaktadır; erken rezervasyon önerilir."
+      },
+      {
+        "id": "kadinlar_gunu",
+        "name": "8 Mart Dünya Kadınlar Günü — SPA Ayrıcalığı & Akdeniz Akşamı",
+        "date_label": "8 Mart",
+        "month_day": "03-08",
+        "venue": "Korykos Butik SPA & Olba Teras Restoran",
+        "hours": "SPA 10:00 - 20:00 | Akşam Programı 19:30 - 23:00",
+        "highlights": [
+          "Kadın misafirlerimize gün boyu tüm masaj ve hamam ritüellerinde %20 indirim + bitki çayı ikramı",
+          "Akşam Olba Teras'ta canlı akustik müzik eşliğinde özel Akdeniz menüsü ve karşılama kokteyli"
+        ],
+        "pricing": {
+          "in_house_music": "Canlı müzik etkinliği konaklayan misafirlerimize ücretsizdir",
+          "special_dinner": "8 Mart özel akşam yemeği menüsü kişi başı 1.350 TL (dış misafir katılımına açıktır)"
+        },
+        "booking_note": "SPA randevuları için girişten en az 1 gün önce saat belirlenmesi önerilir."
+      },
+      {
+        "id": "ramazan_kurban_bayrami",
+        "name": "Ramazan & Kurban Bayramı Özel Programları",
+        "date_label": "Ramazan Bayramı ve Kurban Bayramı (bayramın 1., 2. ve 3. günleri)",
+        "month_day": "bayram",
+        "venue": "Olba Teras Restoran & Korykos Sahil Çim Alanı",
+        "hours": "Çocuk etkinlikleri 14:00 - 17:00 | Canlı müzik 20:30 - 23:30",
+        "highlights": [
+          "Bayramın her akşamı farklı canlı müzik performansı (Akdeniz ezgileri, akustik pop ve fasıl gecesi)",
+          "Yöresel Çukurova tatlıları, baklava ve bayram kahvesi ikramı",
+          "Gündüz aileler için sahilde çocuk atölyesi (yüz boyama, kumdan kale yarışması ve oyunlar)"
+        ],
+        "pricing": {
+          "in_house": "Tüm canlı müzik programları, bayram ikramları ve çocuk etkinlikleri konaklayan misafirlerimize ücretsizdir."
+        },
+        "booking_note": "Bayram dönemlerinde doluluk yüksek olduğu için oda rezervasyonu en az 2 hafta önceden önerilir."
+      },
+      {
+        "id": "23_nisan_cocuk_senligi",
+        "name": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı — Aile & Çocuk Şenliği",
+        "date_label": "23 Nisan",
+        "month_day": "04-23",
+        "venue": "Korykos Bahçe & Özel Kum Plaj",
+        "hours": "11:00 - 17:00",
+        "highlights": [
+          "Sahilde uçurtma şenliği (uçurtmalar otelimizden hediye)",
+          "Ödüllü kumdan kale yarışması, yüz boyama ve balon animasyonu",
+          "Çocuklara özel ev yapımı dondurma, kurabiye ve limonata ikramı"
+        ],
+        "pricing": {
+          "in_house": "Konaklayan misafirlerimize tamamen ücretsizdir",
+          "day_use": "Günübirlik katılan aileler için yetişkin 950 TL, 0-11 yaş çocuklar 23 Nisan'a özel ücretsizdir"
+        },
+        "booking_note": "Önceden kişi sayısı bildirilmesi yeterlidir."
+      },
+      {
+        "id": "19_mayis_yaz_acilisi",
+        "name": "19 Mayıs Gençlik ve Spor Bayramı & Yaz Sezonu Açılış Akşamı",
+        "date_label": "19 Mayıs",
+        "month_day": "05-19",
+        "venue": "Korykos Beach & Pool Bar + Sahil Çim Alanı",
+        "hours": "17:00 - 23:30",
+        "highlights": [
+          "Gün batımı DJ performansı (Sunset Chill & Lounge)",
+          "Sahilde plaj voleybolu ve kano etkinliği",
+          "Akşam sahilde ateş çukuru (fire pit) başında akustik gitar dinletisi ve açık hava barbekü menüsü"
+        ],
+        "pricing": {
+          "in_house": "Etkinlik ve müzik programı konaklayan misafirlerimize ücretsizdir; barbekü tabağı ve kokteyller ekstra"
+        },
+        "booking_note": "Bahar sonu deniz sezonunun açılışı için genç çiftler ve arkadaş grupları arasında en popüler akşamlarımızdandır."
+      },
+      {
+        "id": "yaz_geceleri_takvimi",
+        "name": "Yaz Sezonu Haftalık Etkinlikleri (Sahil Sineması, Caz & Dolunay Yoga)",
+        "date_label": "Haziran – Eylül (yaz sezonu boyunca)",
+        "month_day": "summer",
+        "venue": "Olba Teras & Korykos Özel Kum Plaj",
+        "hours": "Çarşamba 21:00 | Cuma & Cumartesi 20:30 | Dolunay geceleri 20:00",
+        "highlights": [
+          "Her Cuma & Cumartesi (20:30 - 23:00): Olba Teras'ta canlı akustik gitar, caz ve Akdeniz ezgileri",
+          "Her Çarşamba (21:00 - 23:00): Açık Hava Sahil Sineması — minder ve şezlonglarda yıldızların altında film gösterimi + ücretsiz patlamış mısır",
+          "Ayda 1 kez Dolunay Gecesi (20:00 - 21:00): Kızkalesi manzarasına karşı sahilde Dolunay Yoga & Nefes Seansı"
+        ],
+        "pricing": {
+          "in_house": "Tüm haftalık yaz etkinlikleri konaklayan misafirlerimize tamamen ücretsizdir."
+        },
+        "booking_note": "Dolunay Yoga için resepsiyondan ücretsiz mat kaydı yaptırmanız yeterlidir."
+      },
+      {
+        "id": "milli_bayram_galalari",
+        "name": "30 Ağustos Zafer Bayramı & 29 Ekim Cumhuriyet Bayramı — Fener Alayı & Gala Akşamı",
+        "date_label": "30 Ağustos ve 29 Ekim",
+        "month_day": "08-30 / 10-29",
+        "venue": "Olba Teras Restoran & Sahil",
+        "hours": "19:30 - 23:30",
+        "highlights": [
+          "Türk bayraklarıyla süslenmiş deniz manzaralı terasta marşlar ve canlı müzik eşliğinde kutlama akşamı",
+          "Sahilde Kızkalesi'ne karşı fener alayı yürüyüşü",
+          "Bayram pastası kesimi ve özel akşam yemeği menüsü"
+        ],
+        "pricing": {
+          "in_house": "Canlı müzik, fener alayı ve kutlama programı konaklayan misafirlerimize ücretsizdir; Yarım Pansiyon misafirlerimiz akşam yemeğine ek ücret ödemeden katılır (Oda + Kahvaltı misafirler için akşam gala menüsü kişi başı 1.250 TL)."
+        },
+        "booking_note": "29 Ekim hafta sonu birleşmelerinde erken rezervasyon önerilir."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "Yılbaşı için etkinlik veya gala programınız var mı?",
+      "a": "Evet! 31 Aralık akşamı ısıtmalı cam terasımız Olba Teras'ta 20:00 - 01:30 arası Yılbaşı Gala Gecemiz var. Sıcak şarap karşılama, 5 aşamalı gala menüsü, canlı orkestra & fasıl, DJ performansı, gece yarısı şampanya ve dilek feneri etkinliği ile 1 Ocak sabahı 09:00 - 13:00 arası Yeni Yıl Brunch'ı sunuluyor. Konaklayanlara limitsiz içecekli gala kişi başı 2.950 TL (alkolsüz 2.150 TL), dışarıdan katılım 3.450 TL."
+    },
+    {
+      "q": "14 Şubat Sevgililer Günü için özel bir programınız var mı?",
+      "a": "Evet, 14 Şubat akşamı Olba Teras'ta mum ışığında 4 aşamalı romantik tadım menüsü, canlı keman & piyano dinletisi ve 2 kadeh şarap/kokteyl ikramlı gala programımız var. Konaklayan çiftlere ayrıca ücretsiz oda süslemesi ve odaya kahvaltı hediye ediyoruz. Konaklayanlara kişi başı 1.650 TL (Yarım Pansiyon farkı 900 TL), dışarıdan çift başı 3.800 TL."
+    },
+    {
+      "q": "Bayramlarda veya yaz aylarında otelde etkinlik oluyor mu?",
+      "a": "Evet, Ramazan ve Kurban Bayramı'nda her akşam canlı müzik ve çocuk atölyeleri; 23 Nisan'da uçurtma ve çocuk şenliği; 19 Mayıs'ta sahilde DJ ve ateş çukuru akşamı; yaz boyunca her Çarşamba açık hava sahil sineması, Cuma-Cumartesi canlı müzik ve ayda bir Dolunay Yoga etkinliğimiz ücretsiz olarak düzenleniyor."
+    }
+  ]
+}
+

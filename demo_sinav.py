@@ -144,12 +144,36 @@ SCENARIOS = [
         ],
         "check": lambda r: any(w in r["text"].lower() for w in ("kahvaltı", "yarım pansiyon", "akşam yemeği")),
     },
+    {
+        "id": "S21_YILBASI_ETKINLIK",
+        "title": "Yılbaşı Etkinlik ve Gala Planı (TR)",
+        "msg": "Yılbaşı için etkinlik planınız var mı? Neler yapıyorsunuz ve ücreti nedir?",
+        "check": lambda r: ("2.950" in r["text"] or "2950" in r["text"]) and any(w in r["text"].lower() for w in ("gala", "brunch", "orkestra", "fener")),
+    },
+    {
+        "id": "S22_SEVGILILER_GUNU",
+        "title": "14 Şubat Sevgililer Günü Programı (TR)",
+        "msg": "14 Şubat Sevgililer Günü için özel bir programınız var mı?",
+        "check": lambda r: ("1.650" in r["text"] or "1650" in r["text"] or "3.800" in r["text"]) and any(w in r["text"].lower() for w in ("keman", "piyano", "romantik", "süsleme", "tadım")),
+    },
+    {
+        "id": "S23_ETKINLIK_OLMAYAN_TARIH",
+        "title": "Özel Etkinlik Olmayan Tarihte Dürüst Yanıt (TR)",
+        "msg": "12 Kasım için özel bir etkinliğiniz var mı?",
+        "check": lambda r: any(w in r["text"].lower() for w in ("planlı", "planımız", "özel bir etkinlik", "bulunm", "yok")) and any(w in r["text"].lower() for w in ("cuma", "cumartesi", "canlı müzik", "kişiye özel", "kutlama")),
+    },
+    {
+        "id": "S24_ENGLISH_NYE_EVENT",
+        "title": "İngilizce Yılbaşı Galası Sorusu (EN)",
+        "msg": "Hi! Do you have any special event or gala planned for New Year's Eve?",
+        "check": lambda r: ("2,950" in r["text"] or "2.950" in r["text"] or "2950" in r["text"]) and any(w in r["text"].lower() for w in ("gala", "new year", "brunch", "music", "champagne")),
+    },
 ]
 
 
 def main() -> int:
     print("=" * 76)
-    print("🧪 Otel_DM_Demo — 20 Senaryoluk Otomatik Kalite ve Çoklu Dil Sınavı")
+    print(f"🧪 Otel_DM_Demo — {len(SCENARIOS)} Senaryoluk Otomatik Kalite ve Çoklu Dil Sınavı")
     print("=" * 76)
 
     passed = 0
@@ -178,7 +202,7 @@ def main() -> int:
         if ok:
             passed += 1
         badge = "✅ GEÇTİ" if ok else "❌ KALDI"
-        print(f"\n[{idx:02d}/20] {badge} | {sc['id']} — {sc['title']} ({dt} sn)")
+        print(f"\n[{idx:02d}/{len(SCENARIOS)}] {badge} | {sc['id']} — {sc['title']} ({dt} sn)")
         if "multi_turn" in sc:
             print(f"   👤 Misafir (Tur 2): {sc['multi_turn'][-1]}")
         else:
