@@ -44,6 +44,8 @@ class Config:
     icloud_calendar_email: str | None
     icloud_app_password: str | None
     icloud_calendar_name: str
+    # --- iPhone Yüksek Sesli Acil Alarm (Bark Critical Alerts) ---
+    bark_alert_url: str | None
     # --- ManyChat & Supabase (Aşama 2 ve 3 için hazır, opsiyonel) ---
     manychat_token: str | None
     supabase_url: str | None
@@ -86,6 +88,7 @@ class Config:
             icloud_calendar_email=os.getenv("ICLOUD_CALENDAR_EMAIL"),
             icloud_app_password=os.getenv("ICLOUD_APP_PASSWORD"),
             icloud_calendar_name=os.getenv("ICLOUD_CALENDAR_NAME", ""),
+            bark_alert_url=os.getenv("BARK_ALERT_URL"),
             manychat_token=os.getenv("MANYCHAT_API_TOKEN") or os.getenv("CAM_MANYCHAT_TOKEN"),
             supabase_url=os.getenv("SUPABASE_URL"),
             supabase_service_key=os.getenv("SUPABASE_SERVICE_ROLE_KEY"),

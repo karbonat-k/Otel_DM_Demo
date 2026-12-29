@@ -203,7 +203,13 @@ def run_tests() -> None:
     picked = calendar_alert._pick_vevent_calendar(sample_list_xml, "https://p42-caldav.icloud.com/123/calendars/")
     assert picked == "https://p42-caldav.icloud.com/123/calendars/home/", f"Unexpected calendar picked: {picked}"
 
-    print("TÜM KORUMA TESTLERİ BAŞARIYLA GEÇTİ (18/18)!")
+    # 19. iPhone sesli acil alarm (Bark) adres normalleştirme ve kritik payload testi
+    import alarm_alert
+    assert alarm_alert._normalize_endpoint("https://api.day.app/ABC123/TestMesaj") == "https://api.day.app/ABC123"
+    assert alarm_alert._normalize_endpoint("ABC123") == "https://api.day.app/ABC123"
+    assert alarm_alert._normalize_endpoint("") is None
+
+    print("TÜM KORUMA TESTLERİ BAŞARIYLA GEÇTİ (19/19)!")
 
 
 if __name__ == "__main__":

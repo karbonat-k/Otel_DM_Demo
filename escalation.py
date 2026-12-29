@@ -133,13 +133,20 @@ def notify_staff(
 
 
 def notify_guard_alert(title: str, detail: str) -> bool:
-    """Spam/acil fren gibi sistem koruma olaylarını Telegram ve iCloud Takvim üzerinden bildirir."""
+    """Spam/acil fren gibi sistem koruma olaylarını Telegram, iPhone Sesli Alarm ve Takvim üzerinden bildirir."""
+    import alarm_alert
     import calendar_alert
 
     text = f"🛡️ SİSTEM KORUMA UYARISI\n🏨 {CONFIG.hotel_name}\n\n⚠️ {title}\n{detail}"
     if CONFIG.dry_run:
-        log.info("[DRY_RUN] Telegram + Takvim koruma uyarısı: %s — %s", title, detail)
+        log.info("[DRY_RUN] Telegram + Alarm + Takvim koruma uyarısı: %s — %s", title, detail)
         return True
+
+    alarm_ok = False
+    try:
+        alarm_ok = alarm_alert.send_alarm(title, detail)
+    except Exception as e:
+        log.warning("iPhone sesli alarm beklenmeyen hata: %s", e)
 
     cal_ok = False
     try:
@@ -165,4 +172,4 @@ def notify_guard_alert(title: str, detail: str) -> bool:
         except Exception as e:
             log.warning("Telegram koruma uyarısı bağlantı hatası: %s", e)
 
-    return bool(tg_ok or cal_ok)
+    return bool(tg_ok or alarm_ok or cal_ok)
