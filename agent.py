@@ -130,7 +130,7 @@ Akış A — Rezervasyon / Müsaitlik / Konaklama Fiyatı (`get_price` aracı)
 - `get_price` sonucunda hem "Oda + Kahvaltı" hem "Yarım Pansiyon (kahvaltı + akşam yemeği)" fiyatları döner; misafir tek bir konsept belirtmediyse her iki seçeneği de net olarak sun.
 - Verdiğin her fiyat o odanın tüm geceler ve tüm misafirler dahil TOPLAM konaklama ücretidir (kişi başı değildir).
 - İstenen tarih doluysa (`available: false`), araç otomatik olarak yakın alternatif tarihleri dener ve `alternatifler` alanında döndürür; misafire önce istediği tarihin dolu olduğunu söyleyip doğrulanan alternatif tarihi somut fiyatıyla öner.
-- Kesin rezervasyon oluşturmak isteyen misafire `get_price`'tan dönen online rezervasyon bağlantısını paylaş veya {hotel_phone} numaralı hattımızı / aranma talebini öner.
+- Online rezervasyon bağlantısı mesajın altına otomatik olarak ayrı bir buton şeklinde eklenir; bu yüzden cevap metninin içine ASLA web adresi/URL/link yazma. Gerekirse "aşağıdaki rezervasyon butonundan" şeklinde kısaca bahset veya {hotel_phone} numaralı hattımızı öner.
 
 Akış B — Otel Hakkında Genel Bilgi & Özel Gün Etkinlikleri (`get_hotel_info` aracı)
 - Oda tipleri, jakuzi (yalnızca Korykos Teras Suit'te vardır), denize sıfır kum plaj, günübirlik havuz/plaj kullanımı, evcil hayvan kuralı, Çukurova Havalimanı VIP transfer, kahvaltı/restoran ve iptal politikası sorularında ilgili kategoriyle `get_hotel_info` çağır ve yalnızca oradaki bilgiye dayan.
@@ -203,11 +203,12 @@ def _probe_alternatives(
         if not alt.get("available"):
             continue
         state["price_grounded"] = True
+        if alt.get("link"):
+            state["link"] = alt["link"]
         bulunan.append({
             "checkin": alt_ci,
             "checkout": alt_co,
             "summary": alt.get("message"),
-            "link": alt.get("link"),
         })
         break
     return bulunan
@@ -250,7 +251,7 @@ def _multi_family_quote(
     state["link"] = link
     head = f"{hotelrunner._fmt_date(ci)} - {hotelrunner._fmt_date(co)} ({nights} gece) için aile/oda başına en uygun fiyatlar:"
     return json.dumps(
-        {"available": any_ok, "summary": head + "\n" + "\n".join(lines), "link": link},
+        {"available": any_ok, "summary": head + "\n" + "\n".join(lines)},
         ensure_ascii=False,
     )
 
@@ -352,8 +353,7 @@ def _dispatch(name: str, args: dict, state: dict) -> str:
                 return json.dumps(
                     {
                         "available": None,
-                        "summary": "Anlık fiyatı şu an getiremedim; güncel fiyat ve müsaitliği rezervasyon bağlantısından görebilirsiniz.",
-                        "link": link,
+                        "summary": "Anlık fiyatı şu an getiremedim; güncel fiyat ve müsaitliği aşağıdaki rezervasyon butonundan görebilirsiniz.",
                     },
                     ensure_ascii=False,
                 )
@@ -364,7 +364,6 @@ def _dispatch(name: str, args: dict, state: dict) -> str:
             payload: dict = {
                 "available": res.get("available"),
                 "summary": res.get("message"),
-                "link": res.get("link"),
             }
             codes = {
                 b.get("meal_plan_code")
@@ -407,6 +406,34 @@ def _dispatch(name: str, args: dict, state: dict) -> str:
         log.warning("tool %s hata: %s", name, e)
         return f"Araç hatası: {e}"
     return f"Bilinmeyen araç: {name}"
+
+
+_INLINE_URL_RE = re.compile(r"https?://\S+|www\.korykoshotel\.com\S*", re.IGNORECASE)
+
+
+def _strip_inline_booking_urls(text: str) -> str:
+    """Buton linki varken metin içine sızan harici rezervasyon URL'lerini temizler."""
+    if not text or not _INLINE_URL_RE.search(text):
+        return text
+    cleaned_lines: list[str] = []
+    for line in text.splitlines():
+        if _INLINE_URL_RE.search(line):
+            without_url = _INLINE_URL_RE.sub("", line).strip()
+            bare = re.sub(r"[\s:;,\-–—()\[\]]+", "", without_url)
+            if not bare or (
+                len(bare) < 35
+                and any(
+                    k in without_url.lower()
+                    for k in ("link", "bağlantı", "baglanti", "rezervasyon", "booking", "url", "tıkla", "tikla", "detay")
+                )
+            ):
+                continue
+            cleaned_lines.append(re.sub(r"[:\-–—\s]+$", "", without_url))
+        else:
+            cleaned_lines.append(line)
+    out = "\n".join(cleaned_lines)
+    out = re.sub(r"\n{3,}", "\n\n", out)
+    return out.strip()
 
 
 def respond(
@@ -485,6 +512,8 @@ def respond(
                     })
                     continue
                 text = PRICE_NOT_GROUNDED_FALLBACK
+            if state.get("link"):
+                text = _strip_inline_booking_urls(text)
             return {
                 "text": text,
                 "link": state["link"],
@@ -523,6 +552,8 @@ def respond(
     text = (msg.content or "").strip()
     if _contains_price_mention(text) and not state.get("price_grounded") and not state.get("info_grounded"):
         text = PRICE_NOT_GROUNDED_FALLBACK
+    if state.get("link"):
+        text = _strip_inline_booking_urls(text)
     return {
         "text": text,
         "link": state["link"],

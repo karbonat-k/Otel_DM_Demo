@@ -31,7 +31,7 @@ SCENARIOS = [
         "id": "S02_FIYAT_2YETISKIN",
         "title": "2 Yetişkin 2 Gece Fiyat Sorgusu (TR)",
         "msg": "18-20 Haziran için 2 yetişkin oda fiyatlarınız nedir?",
-        "check": lambda r: contains_price_mention(r["text"]) and bool(r.get("link")),
+        "check": lambda r: contains_price_mention(r["text"]) and bool(r.get("link")) and ("http" not in r["text"].lower()),
     },
     {
         "id": "S03_EKSIK_COCUK_YASI",
