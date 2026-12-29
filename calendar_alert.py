@@ -37,6 +37,20 @@ def is_configured() -> bool:
     return bool((CONFIG.icloud_calendar_email or "").strip() and (CONFIG.icloud_app_password or "").strip())
 
 
+def verify_connection() -> dict:
+    """iCloud bilgilerinin gerçekten oturum açabildiğini salt-okunur doğrular (etkinlik eklemez)."""
+    if not is_configured():
+        return {"ok": False, "reason": "missing_config"}
+    try:
+        _discover_calendar_url(force_refresh=True)
+        return {"ok": True}
+    except requests.HTTPError as e:
+        code = e.response.status_code if e.response is not None else 0
+        return {"ok": False, "reason": f"http_{code}"}
+    except Exception as e:
+        return {"ok": False, "reason": type(e).__name__}
+
+
 def _auth() -> tuple[str, str]:
     return (
         (CONFIG.icloud_calendar_email or "").strip(),

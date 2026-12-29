@@ -122,12 +122,12 @@ async def submit_onboarding(request: Request) -> dict:
 
 
 @app.get("/health")
-def health() -> dict:
+def health(verify_calendar: bool = False) -> dict:
     import calendar_alert
     import guard
 
     delivery_ready = CONFIG.dry_run or bool(CONFIG.manychat_token)
-    return {
+    out: dict = {
         "status": "ok",
         "service": "otel-dm-demo",
         "hotel": CONFIG.hotel_name,
@@ -136,6 +136,9 @@ def health() -> dict:
         "dry_run": CONFIG.dry_run,
         "guard": guard.stats(),
     }
+    if verify_calendar:
+        out["calendar_connection"] = calendar_alert.verify_connection()
+    return out
 
 
 @app.post("/price")
