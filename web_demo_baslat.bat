@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo ========================================================
-echo Korykos Boutique Hotel ^& Beach — Web Demo Baslatiliyor...
+echo Solen Butik Otel — Web Demo Baslatiliyor...
 echo Tarayicida http://localhost:8000 acilacak.
 echo (Sunucuyu kapatmak icin bu pencereyi kapatabilirsiniz.)
 echo ========================================================

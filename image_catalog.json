@@ -1,6 +1,6 @@
 {
-  "_aciklama": "Korykos Boutique Hotel & Beach (Mersin Kızkalesi) demo görsel kataloğu. Yüksek çözünürlüklü, her zaman erişilebilir Unsplash otel/plaj/oda fotoğrafları kullanılır. Gerçek müşteri oteline geçildiğinde otelin kendi fotoğrafları buraya konur.",
-  "_kaynak": "https://www.korykoshotel.com",
+  "_aciklama": "Solen Butik Otel (Mersin Kızkalesi) demo görsel kataloğu. Yüksek çözünürlüklü, her zaman erişilebilir Unsplash otel/plaj/oda fotoğrafları kullanılır. Gerçek müşteri oteline geçildiğinde otelin kendi fotoğrafları buraya konur.",
+  "_kaynak": "https://www.solenbutikotel.com",
   "_guncelleme": "2026-11-13",
   "catalog": {
     "room_standard": {
@@ -25,7 +25,7 @@
       ]
     },
     "room_suite_jacuzzi": {
-      "label": "Korykos Teras Suit (Jakuzili)",
+      "label": "Solen Teras Suit (Jakuzili)",
       "images": [
         "/static/jacuzzi_terrace_1.jpg",
         "/static/jacuzzi_suite_2.jpg"

@@ -1,4 +1,4 @@
-"""Korykos Boutique Hotel & Beach (Otel_DM_Demo) — FastAPI servisi + CLI Sohbet + Web Demo API.
+"""Solen Butik Otel (Otel_DM_Demo) — FastAPI servisi + CLI Sohbet + Web Demo API.
 
 Endpoint'ler:
   GET  /health      — sağlık kontrolü
@@ -40,7 +40,7 @@ _AUDIO_FAIL = "Sesli mesajınızı anlayamadım, kısaca yazabilir misiniz?"
 _IMAGE_FAIL = "Gönderdiğiniz görseli şu an inceleyemedim. Sormak istediğinizi kısaca yazabilir misiniz?"
 _MEDIA_FAIL = "Gönderdiğiniz içeriği şu an inceleyemedim. Sormak istediğinizi kısaca yazabilir misiniz?"
 
-app = FastAPI(title="Korykos Boutique Hotel & Beach DM Asistanı", version="1.0.0")
+app = FastAPI(title="Solen Butik Otel DM Asistanı", version="1.0.0")
 
 _STATIC_DIR = Path(__file__).resolve().parent / "static"
 _STATIC_DIR.mkdir(exist_ok=True)
@@ -189,7 +189,7 @@ def _transcribe_audio(url: str) -> str | None:
             url,
             timeout=20,
             verify=_VERIFY_SSL,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; KorykosBot/2.0)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; SolenBot/2.0)"},
         )
         r.raise_for_status()
         text = llm.transcribe(r.content, filename="audio.mp4")

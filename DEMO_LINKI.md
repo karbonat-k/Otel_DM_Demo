@@ -14,7 +14,7 @@ Artık bilgisayarınız kapalı olsa dahi tüm dünyadan ve cep telefonlarından
 
 1. **WhatsApp Üzerinden Paylaşım:**
    Otel sahibine veya genel müdüre doğrudan bu linki gönderin:
-   > *"Korykos Otel için hazırladığımız 7/24 çok dilli AI Instagram DM demo ekranını cep telefonunuzdan hemen deneyebilirsiniz: https://web-production-286534b5.up.railway.app/"*
+   > *"Solen Butik Otel için hazırladığımız 7/24 çok dilli AI Instagram DM demo ekranını cep telefonunuzdan hemen deneyebilirsiniz: https://web-production-286534b5.up.railway.app/"*
 
 2. **Telefon Ekranından Doğrudan Test:**
    - Linke tıklandığında Instagram DM sohbet ekranı arayüzü açılır.

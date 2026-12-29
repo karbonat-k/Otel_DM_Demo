@@ -1,10 +1,10 @@
 {
   "meta": {
-    "hotel": "Korykos Boutique Hotel & Beach",
+    "hotel": "Solen Butik Otel",
     "version": "2026-demo-v2",
     "lang": "tr",
     "last_updated": "2026-12-24",
-    "note": "Korykos Boutique Hotel & Beach 12 ay açık olup yıl boyunca resmi tatiller, özel günler ve yaz sezonuna özel butik etkinlik programları düzenlemektedir."
+    "note": "Solen Butik Otel 12 ay açık olup yıl boyunca resmi tatiller, özel günler ve yaz sezonuna özel butik etkinlik programları düzenlemektedir."
   },
   "data": {
     "general_policy": {
@@ -54,14 +54,14 @@
           "in_house_hb_upgrade": "Yarım Pansiyon konaklayan misafirlerimize ek fark kişi başı 900 TL",
           "outside_guest": "Dışarıdan akşam yemeği katılımı çift başı 3.800 TL"
         },
-        "booking_note": "Korykos Teras Suit (Jakuzili) bu tarihte hızla dolmaktadır; erken rezervasyon önerilir."
+        "booking_note": "Solen Teras Suit (Jakuzili) bu tarihte hızla dolmaktadır; erken rezervasyon önerilir."
       },
       {
         "id": "kadinlar_gunu",
         "name": "8 Mart Dünya Kadınlar Günü — SPA Ayrıcalığı & Akdeniz Akşamı",
         "date_label": "8 Mart",
         "month_day": "03-08",
-        "venue": "Korykos Butik SPA & Olba Teras Restoran",
+        "venue": "Solen Butik SPA & Olba Teras Restoran",
         "hours": "SPA 10:00 - 20:00 | Akşam Programı 19:30 - 23:00",
         "highlights": [
           "Kadın misafirlerimize gün boyu tüm masaj ve hamam ritüellerinde %20 indirim + bitki çayı ikramı",
@@ -78,7 +78,7 @@
         "name": "Ramazan & Kurban Bayramı Özel Programları",
         "date_label": "Ramazan Bayramı ve Kurban Bayramı (bayramın 1., 2. ve 3. günleri)",
         "month_day": "bayram",
-        "venue": "Olba Teras Restoran & Korykos Sahil Çim Alanı",
+        "venue": "Olba Teras Restoran & Solen Sahil Çim Alanı",
         "hours": "Çocuk etkinlikleri 14:00 - 17:00 | Canlı müzik 20:30 - 23:30",
         "highlights": [
           "Bayramın her akşamı farklı canlı müzik performansı (Akdeniz ezgileri, akustik pop ve fasıl gecesi)",
@@ -95,7 +95,7 @@
         "name": "23 Nisan Ulusal Egemenlik ve Çocuk Bayramı — Aile & Çocuk Şenliği",
         "date_label": "23 Nisan",
         "month_day": "04-23",
-        "venue": "Korykos Bahçe & Özel Kum Plaj",
+        "venue": "Solen Bahçe & Özel Kum Plaj",
         "hours": "11:00 - 17:00",
         "highlights": [
           "Sahilde uçurtma şenliği (uçurtmalar otelimizden hediye)",
@@ -113,7 +113,7 @@
         "name": "19 Mayıs Gençlik ve Spor Bayramı & Yaz Sezonu Açılış Akşamı",
         "date_label": "19 Mayıs",
         "month_day": "05-19",
-        "venue": "Korykos Beach & Pool Bar + Sahil Çim Alanı",
+        "venue": "Solen Beach & Pool Bar + Sahil Çim Alanı",
         "hours": "17:00 - 23:30",
         "highlights": [
           "Gün batımı DJ performansı (Sunset Chill & Lounge)",
@@ -130,7 +130,7 @@
         "name": "Yaz Sezonu Haftalık Etkinlikleri (Sahil Sineması, Caz & Dolunay Yoga)",
         "date_label": "Haziran – Eylül (yaz sezonu boyunca)",
         "month_day": "summer",
-        "venue": "Olba Teras & Korykos Özel Kum Plaj",
+        "venue": "Olba Teras & Solen Özel Kum Plaj",
         "hours": "Çarşamba 21:00 | Cuma & Cumartesi 20:30 | Dolunay geceleri 20:00",
         "highlights": [
           "Her Cuma & Cumartesi (20:30 - 23:00): Olba Teras'ta canlı akustik gitar, caz ve Akdeniz ezgileri",

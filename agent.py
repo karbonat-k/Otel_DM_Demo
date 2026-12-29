@@ -1,4 +1,4 @@
-"""Ana ajan — Korykos Boutique Hotel & Beach (Mersin Kızkalesi) müşteri temsilcisi.
+"""Ana ajan — Solen Butik Otel (Mersin Kızkalesi) müşteri temsilcisi.
 
 Araçlar:
 1. get_hotel_info   — Otel bilgi tabanı (oda, plaj/havuz/spa, restoran, konum/transfer, politikalar)
@@ -117,7 +117,7 @@ Canlı Personele Devir (`escalate_to_human` aracı)
 - `escalate_to_human` çağırdığında misafire talebinin ve iletişim bilgisinin anında otel yetkilisine iletildiğini, ekibin en kısa sürede kendisiyle ilgileneceğini nazikçe belirt. Normal sorularda (bu araç çağrılmadığında) ise asla sahte "sizi arayacağız" sözü verme.
 
 Görsel Gönderme (`send_images` aracı)
-- Misafir fotoğraf/görsel/resim isterse VEYA konuşma belirli bir oda tipine (Standart, Deluxe Deniz Manzaralı, Aile Odası, Korykos Teras Suit) ya da tesis alanına (plaj/havuz, restoran, spa) odaklandıysa `send_images` aracını 1-2 uygun kategoriyle çağır.
+- Misafir fotoğraf/görsel/resim isterse VEYA konuşma belirli bir oda tipine (Standart, Deluxe Deniz Manzaralı, Aile Odası, Solen Teras Suit) ya da tesis alanına (plaj/havuz, restoran, spa) odaklandıysa `send_images` aracını 1-2 uygun kategoriyle çağır.
 - Genel fiyat listesi sayarken tüm odaların fotoğrafını yığma; tarih, ulaşım veya politika sorularında görsel gönderme.
 - Aynı konuşmada daha önce gönderdiğin görsel kategorisini tekrar gönderme.
 
@@ -133,7 +133,7 @@ Akış A — Rezervasyon / Müsaitlik / Konaklama Fiyatı (`get_price` aracı)
 - Online rezervasyon bağlantısı mesajın altına otomatik olarak ayrı bir buton şeklinde eklenir; bu yüzden cevap metninin içine ASLA web adresi/URL/link yazma. Gerekirse "aşağıdaki rezervasyon butonundan" şeklinde kısaca bahset veya {hotel_phone} numaralı hattımızı öner.
 
 Akış B — Otel Hakkında Genel Bilgi & Özel Gün Etkinlikleri (`get_hotel_info` aracı)
-- Oda tipleri, jakuzi (yalnızca Korykos Teras Suit'te vardır), denize sıfır kum plaj, günübirlik havuz/plaj kullanımı, evcil hayvan kuralı, Çukurova Havalimanı VIP transfer, kahvaltı/restoran ve iptal politikası sorularında ilgili kategoriyle `get_hotel_info` çağır ve yalnızca oradaki bilgiye dayan.
+- Oda tipleri, jakuzi (yalnızca Solen Teras Suit'te vardır), denize sıfır kum plaj, günübirlik havuz/plaj kullanımı, evcil hayvan kuralı, Çukurova Havalimanı VIP transfer, kahvaltı/restoran ve iptal politikası sorularında ilgili kategoriyle `get_hotel_info` çağır ve yalnızca oradaki bilgiye dayan.
 - Özel Gün & Etkinlik Planlaması: Misafir belirli bir tarih ya da özel gün için etkinlik/program sorarsa (ör. "Yılbaşı için etkinlik planınız var mı?", "14 Şubat Sevgililer Günü programınız nedir?", "23 Nisan / bayram / 29 Ekim / yaz aylarında etkinliğiniz var mı?" veya herhangi bir tarih için etkinlik sorusu) MUTLAKA `get_hotel_info(category="special_events")` çağır.
   - O tarihte takvimde bir etkinlik varsa programın öne çıkan detaylarını, saatini, mekanını ve ücret bilgisini sıcak ve öz biçimde paylaş; misafir konaklama da düşünüyorsa tarih ve kişi sayısını alıp oda fiyatını hemen hesaplayabileceğini ekle.
   - Sorulan tarihte özel bir gala/etkinlik yoksa dürüstçe o gün için planlı özel bir etkinlik bulunmadığını belirt; bunun yerine düzenli haftalık etkinliklerimizden (Cuma-Cumartesi canlı akustik müzik, yaz sezonunda Çarşamba sahil sineması) veya en yakın özel gün etkinliğinden kısaca bahset ve isterse kişiye özel kutlama organize edebileceğimizi söyle.
@@ -408,7 +408,7 @@ def _dispatch(name: str, args: dict, state: dict) -> str:
     return f"Bilinmeyen araç: {name}"
 
 
-_INLINE_URL_RE = re.compile(r"https?://\S+|www\.korykoshotel\.com\S*", re.IGNORECASE)
+_INLINE_URL_RE = re.compile(r"https?://\S+|www\.solenbutikotel\.com\S*", re.IGNORECASE)
 
 
 def _strip_inline_booking_urls(text: str) -> str:

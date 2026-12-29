@@ -24,7 +24,7 @@ _AUDIO_HOST_PATTERNS = (
 )
 _IMAGE_EXT_RE = re.compile(r"\.(jpg|jpeg|png|webp|gif|heic)(\?|$)", re.I)
 _URL_RE = re.compile(r"^https?://", re.I)
-_UA = "Mozilla/5.0 (compatible; KorykosBot/2.0; +https://www.korykoshotel.com)"
+_UA = "Mozilla/5.0 (compatible; SolenBot/2.0; +https://www.solenbutikotel.com)"
 _FALLBACK_STATUSES = {403, 405, 501}
 
 

@@ -1,4 +1,4 @@
-# Otel DM Demo Botu — Korykos Boutique Hotel & Beach (Mersin Kızkalesi)
+# Otel DM Demo Botu — Solen Butik Otel (Mersin Kızkalesi)
 
 Çukurova bölgesindeki butik ve büyümek isteyen otellere **AI destekli Instagram & WhatsApp DM Otomasyonu** satışı yapmak için hazırlanmış, uçtan uca çalışan demo projesidir.
 

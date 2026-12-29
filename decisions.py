@@ -1,4 +1,4 @@
-"""Saf, yan-etkisiz karar fonksiyonları — Korykos Boutique Hotel & Beach (Otel_DM_Demo).
+"""Saf, yan-etkisiz karar fonksiyonları — Solen Butik Otel (Otel_DM_Demo).
 
 Orijinal Otel_Danisma_Asistani projesindeki deterministik güvenlik kapılarının (validate_booking,
 reclassify_ages, headcount_mismatch, alternative_windows, wants_accessible, spa_context_without_room,
@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 
 GROUP_MSG = (
     "20 ve üzeri kişilik grup konaklamaları ve etkinlikler için özel grup indirimi uyguluyoruz. "
-    "Lütfen info@korykoshotel.com adresine yazın veya +90 506 386 53 50 numaralı hattımızdan bize ulaşın."
+    "Lütfen info@solenbutikotel.com adresine yazın veya +90 506 386 53 50 numaralı hattımızdan bize ulaşın."
 )
 
 

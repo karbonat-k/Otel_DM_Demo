@@ -1,6 +1,6 @@
 {
   "meta": {
-    "hotel": "Korykos Boutique Hotel & Beach",
+    "hotel": "Solen Butik Otel",
     "version": "2026-demo-v1",
     "lang": "tr",
     "last_updated": "2026-11-13"
@@ -23,8 +23,8 @@
     "region": "Çukurova / Kızkalesi",
     "phone": "+90 506 386 53 50",
     "whatsapp": "+90 506 386 53 50",
-    "email": "info@korykoshotel.com",
-    "website": "www.korykoshotel.com",
+    "email": "info@solenbutikotel.com",
+    "website": "www.solenbutikotel.com",
     "check_in_time": "14:00",
     "check_out_time": "12:00",
     "early_checkin_late_checkout": "Müsaitlik durumuna göre ücretsiz erken giriş veya geç çıkış imkânı sağlanır; garanti edilmesi istenirse yarım günlük ücret uygulanır.",

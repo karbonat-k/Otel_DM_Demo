@@ -48,7 +48,7 @@ ROUTING_HINT = (
     "- pools_spa_kids: plaj, deniz, Kızkalesi plajı, şezlong, şemsiye, açık havuz, çocuk havuzu, "
     "günübirlik kullanım (day use), günübirlik havuz/plaj ücreti, SPA, hamam, sauna, masaj, kese-köpük, "
     "bone, çocuk oyun alanı.\n"
-    "- rooms_facilities: oda tipleri (Standart, Deluxe Deniz Manzaralı, Aile Odası, Korykos Teras Suit, "
+    "- rooms_facilities: oda tipleri (Standart, Deluxe Deniz Manzaralı, Aile Odası, Solen Teras Suit, "
     "Engelsiz Oda), jakuzi, balkon, manzara, kapasite, tekne turu, dalış, kano, aktivite, temizlik.\n"
     "- meetings_events: toplantı salonu, Kilikiya salonu, seminer, butik düğün, nişan, grup konaklama.\n"
     "- special_events: özel gün etkinlikleri ve yıllık etkinlik takvimi (Yılbaşı Galası / 31 Aralık, "

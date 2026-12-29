@@ -1,4 +1,4 @@
-"""Korykos Boutique Hotel & Beach — Demo Fiyat ve Müsaitlik Motoru (hotelrunner.py uyumlu arayüz).
+"""Solen Butik Otel — Demo Fiyat ve Müsaitlik Motoru (hotelrunner.py uyumlu arayüz).
 
 Bu modül, orijinal projedeki `hotelrunner.py` ile BİREBİR aynı fonksiyon imzalarını
 (`quote`, `booking_link`, `format_try`, `_shift_past_dates`, `_norm_rooms`, `_day_count`,
@@ -65,7 +65,7 @@ _ROOM_CATALOG = [
     },
     {
         "code": "room_suite_jacuzzi",
-        "name": "Korykos Teras Suit (Jakuzili)",
+        "name": "Solen Teras Suit (Jakuzili)",
         "max_adults": 2,
         "max_guests": 3,
         "base_bb_2p": 8200.0,

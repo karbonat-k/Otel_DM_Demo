@@ -1,6 +1,6 @@
 {
   "meta": {
-    "hotel": "Korykos Boutique Hotel & Beach",
+    "hotel": "Solen Butik Otel",
     "version": "2026-demo-v1",
     "lang": "tr",
     "last_updated": "2026-11-13"
@@ -42,7 +42,7 @@
       },
       {
         "code": "room_suite_jacuzzi",
-        "name": "Korykos Teras Suit (Jakuzili)",
+        "name": "Solen Teras Suit (Jakuzili)",
         "count": 2,
         "size_m2": 52,
         "max_capacity": "En fazla 2 yetişkin + 1 çocuk (balayı ve özel konaklamalar için idealdir)",
@@ -96,7 +96,7 @@
       ]
     },
     "notes": [
-      "Jakuzi yalnızca 'Korykos Teras Suit' odamızda bulunmaktadır; Standart, Deluxe ve Aile odalarımızda modern duşakabin mevcuttur.",
+      "Jakuzi yalnızca 'Solen Teras Suit' odamızda bulunmaktadır; Standart, Deluxe ve Aile odalarımızda modern duşakabin mevcuttur.",
       "Çocuk kuralı: 0-6 yaş 1 çocuk ücretsizdir, 7-11 yaş indirimli çocuk tarifesinden yararlanır, 12 yaş ve üzeri yetişkin sayılır.",
       "Bebek yatağı (park yatak) tüm oda tiplerine ücretsiz eklenebilir."
     ]
@@ -104,7 +104,7 @@
   "faq": [
     {
       "q": "Hangi odalarda jakuzi var?",
-      "a": "Jakuzi yalnızca üst kattaki Korykos Teras Suit odamızda, Kızkalesi manzaralı özel terasta bulunmaktadır. Diğer odalarımızda yağmur duşlu modern duşakabin mevcuttur."
+      "a": "Jakuzi yalnızca üst kattaki Solen Teras Suit odamızda, Kızkalesi manzaralı özel terasta bulunmaktadır. Diğer odalarımızda yağmur duşlu modern duşakabin mevcuttur."
     },
     {
       "q": "Aile odasında kaç kişi kalabilir ve yapısı nasıldır?",
@@ -112,7 +112,7 @@
     },
     {
       "q": "Odalar deniz manzaralı mı?",
-      "a": "Deluxe odalarımız ve Korykos Teras Suit odalarımız doğrudan Akdeniz ve Kızkalesi manzaralıdır. Aile odalarımız yandan deniz ve havuz, Standart odalarımız ise turunçgil bahçesi manzaralıdır."
+      "a": "Deluxe odalarımız ve Solen Teras Suit odalarımız doğrudan Akdeniz ve Kızkalesi manzaralıdır. Aile odalarımız yandan deniz ve havuz, Standart odalarımız ise turunçgil bahçesi manzaralıdır."
     }
   ]
 }

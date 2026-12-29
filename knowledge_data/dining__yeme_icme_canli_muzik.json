@@ -1,6 +1,6 @@
 {
   "meta": {
-    "hotel": "Korykos Boutique Hotel & Beach",
+    "hotel": "Solen Butik Otel",
     "version": "2026-demo-v1",
     "lang": "tr",
     "last_updated": "2026-11-13"
@@ -25,7 +25,7 @@
         "capacity": "Kapalı 60 kişi, deniz terası 90 kişi"
       },
       {
-        "name": "Korykos Beach & Pool Bar",
+        "name": "Solen Beach & Pool Bar",
         "type": "Plaj ve Havuz Bar & Snack",
         "hours": "10:00 - 00:00",
         "offerings": "Gün boyu soğuk kahveler, taze meyve kokteylleri, yerli/ithal alkollü içecekler, Mersin tantunisi, ev yapımı burger, pizza ve salatalar"

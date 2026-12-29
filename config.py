@@ -1,6 +1,6 @@
 """Merkezi yapılandırma: _knowledge/credentials/master.env + proje .env dosyasından yükler.
 
-Otel_DM_Demo: Korykos Boutique Hotel & Beach (Mersin Kızkalesi) demo asistanı.
+Otel_DM_Demo: Solen Butik Otel (Mersin Kızkalesi) demo asistanı.
 Ana sohbet, ses çevirisi ve görsel okuma tamamen OpenAI üzerinden çalışır.
 Personel devir bildirimleri Telegram üzerinden iletilir.
 """
@@ -57,11 +57,11 @@ class Config:
     @staticmethod
     def from_env() -> "Config":
         return Config(
-            hotel_name=os.getenv("HOTEL_NAME", "Korykos Boutique Hotel & Beach"),
+            hotel_name=os.getenv("HOTEL_NAME", "Solen Butik Otel"),
             hotel_phone=os.getenv("HOTEL_PHONE", "+90 506 386 53 50"),
             hotel_whatsapp=os.getenv("HOTEL_WHATSAPP", "+90 506 386 53 50"),
-            hotel_email=os.getenv("HOTEL_EMAIL", "info@korykoshotel.com"),
-            hotel_website=os.getenv("HOTEL_WEBSITE", "https://www.korykoshotel.com"),
+            hotel_email=os.getenv("HOTEL_EMAIL", "info@solenbutikotel.com"),
+            hotel_website=os.getenv("HOTEL_WEBSITE", "https://www.solenbutikotel.com"),
             openai_api_key=os.getenv("OPENAI_API_KEY"),
             agent_model=os.getenv("HOTEL_AGENT_MODEL", "gpt-4.1-mini"),
             transcribe_model=os.getenv("HOTEL_TRANSCRIBE_MODEL", "gpt-4o-mini-transcribe"),

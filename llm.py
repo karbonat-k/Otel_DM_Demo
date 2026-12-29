@@ -20,7 +20,7 @@ from config import CONFIG
 log = logging.getLogger("otel_demo.llm")
 
 _VERIFY_SSL = os.getenv("HOTELRUNNER_VERIFY_SSL", "1") != "0"
-_PROMPT_CACHE_KEY = "korykos-demo-v1"
+_PROMPT_CACHE_KEY = "solen-demo-v1"
 
 
 def _openai_client() -> OpenAI:

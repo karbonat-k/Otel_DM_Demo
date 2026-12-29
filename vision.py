@@ -16,7 +16,7 @@ _VERIFY_SSL = os.getenv("HOTELRUNNER_VERIFY_SSL", "1") != "0"
 _DOWNLOAD_TIMEOUT = 8.0
 _API_TIMEOUT = 30.0
 _API_URL = "https://api.openai.com/v1/chat/completions"
-_UA = "Mozilla/5.0 (compatible; KorykosBot/2.0; +https://www.korykoshotel.com)"
+_UA = "Mozilla/5.0 (compatible; SolenBot/2.0; +https://www.solenbutikotel.com)"
 
 _ALLOWED_MODELS = {"gpt-4o-mini", "gpt-4.1-mini"}
 _DEFAULT_MODEL = "gpt-4o-mini"

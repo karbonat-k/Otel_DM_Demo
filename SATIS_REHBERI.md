@@ -1,6 +1,6 @@
 # 🏨 Butik Oteller İçin AI Satış ve Müşteri Kazanım Rehberi
 
-Bu rehber, **Korykos Boutique Hotel & Beach** için hazırladığımız çalışan AI DM Asistanını Türkiye'deki diğer butik otellere satabilmeniz için hazırlanmış uçtan uca satış setidir.
+Bu rehber, **Solen Butik Otel** için hazırladığımız çalışan AI DM Asistanını Türkiye'deki diğer butik otellere satabilmeniz için hazırlanmış uçtan uca satış setidir.
 
 Canlı Demo Adresiniz: **https://web-production-286534b5.up.railway.app/**
 
