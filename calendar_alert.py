@@ -193,12 +193,14 @@ def _escape_ics(text: str) -> str:
 
 
 def build_alert_ics(title: str, detail: str, now_utc: datetime | None = None) -> tuple[str, str]:
-    """iPhone'da 1 dakika içinde alarm çalacak RFC 5545 .ics içeriği üretir."""
+    """iPhone'da anında bildirim çalacak Apple uyumlu RFC 5545 .ics içeriği üretir."""
     now = now_utc or datetime.now(timezone.utc)
-    # iCloud senkronizasyon payı için etkinliği 2 dakika sonraya koy, alarmı 1 dk öncesine (-PT1M) kur
-    dtstart = now + timedelta(minutes=2)
+    # iCloud Push senkronizasyon payı için etkinliği 3 dk sonraya koy; alarm 2 dk ve 3 dk sonra çalar
+    dtstart = now + timedelta(minutes=3)
     dtend = dtstart + timedelta(minutes=15)
     uid = f"solen-guard-{uuid.uuid4().hex}@solenbutikotel"
+    alarm1_uid = str(uuid.uuid4()).upper()
+    alarm2_uid = str(uuid.uuid4()).upper()
     fmt = "%Y%m%dT%H%M%SZ"
 
     summary = _escape_ics(f"⚠️ {CONFIG.hotel_name}: {title}")
@@ -218,11 +220,15 @@ def build_alert_ics(title: str, detail: str, now_utc: datetime | None = None) ->
         f"DESCRIPTION:{desc}",
         "STATUS:CONFIRMED",
         "BEGIN:VALARM",
+        f"X-WR-ALARMUID:{alarm1_uid}",
+        f"UID:{alarm1_uid}",
         "ACTION:DISPLAY",
         f"DESCRIPTION:{summary}",
         "TRIGGER:-PT1M",
         "END:VALARM",
         "BEGIN:VALARM",
+        f"X-WR-ALARMUID:{alarm2_uid}",
+        f"UID:{alarm2_uid}",
         "ACTION:DISPLAY",
         f"DESCRIPTION:{summary}",
         "TRIGGER:PT0S",
@@ -271,3 +277,4 @@ def send_alert(title: str, detail: str) -> bool:
             if attempt == 0:
                 continue
     return False
+
