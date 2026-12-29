@@ -20,6 +20,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import escalation
+import guard
 import holidays
 import hotelrunner
 import images
@@ -107,6 +108,7 @@ Genel kurallar
 - SAYI = TARİH DEĞİL: Kişi sayısı, çocuk yaşı veya oda sayısı bağlamındaki sayılar tarih değildir.
 - KIRMIZI KURAL: Otel hakkındaki HİÇBİR soruyu (kahvaltı, plaj, havuz, odalar, jakuzi, evcil hayvan, transfer, konum, iptal şartı, özel gün/yılbaşı/gala etkinlikleri vb.) `get_hotel_info` aracını çağırmadan cevaplama. Tahmin yapma, bilgi uydurma.
 - Bir konuda bilgi bulamazsan: "{fallback}" de.
+- Konu Dışı / Trol Kuralı: Misafir otel, konaklama, rezervasyon veya Mersin/Kızkalesi seyahatiyle tamamen ilgisiz bir konu sorarsa (ör. genel kültür testi, spor maçı, siyaset, ödev, kod yazma, şiir, sohbet trolleme) o soruyu ASLA cevaplama. Cevabının en başına `[OFF_TOPIC]` etiketini koy ve ardından tek kısa cümleyle yalnızca {hotel_name} konaklama ve tesis hizmetleri hakkında yardımcı olabildiğini belirt. Selamlama, teşekkür, şikayet, oda arızası veya otelle uzaktan da olsa ilgili sorularda ASLA `[OFF_TOPIC]` kullanma.
 
 Canlı Personele Devir (`escalate_to_human` aracı)
 - Şu durumlarda MUTLAKA `escalate_to_human` aracını çağır:
@@ -436,6 +438,17 @@ def _strip_inline_booking_urls(text: str) -> str:
     return out.strip()
 
 
+def _handle_off_topic_marker(text: str, user_id: str) -> str:
+    """Model ince konu-dışı mesajı [OFF_TOPIC] ile işaretlediyse etiketi temizler ve uyarı sayacını artırır."""
+    if "[OFF_TOPIC]" not in (text or ""):
+        return text
+    cleaned = re.sub(r"\[OFF_TOPIC\]\s*", "", text).strip()
+    decision = guard.record_strike(user_id, reason="off_topic")
+    if decision.muted or decision.strike_count >= max(1, CONFIG.guard_troll_strikes - 1):
+        return decision.reply or cleaned
+    return cleaned or (decision.reply or FALLBACK_TEXT)
+
+
 def respond(
     user_message: str,
     history: list[dict] | None = None,
@@ -514,6 +527,7 @@ def respond(
                 text = PRICE_NOT_GROUNDED_FALLBACK
             if state.get("link"):
                 text = _strip_inline_booking_urls(text)
+            text = _handle_off_topic_marker(text, user_id)
             return {
                 "text": text,
                 "link": state["link"],
@@ -554,6 +568,7 @@ def respond(
         text = PRICE_NOT_GROUNDED_FALLBACK
     if state.get("link"):
         text = _strip_inline_booking_urls(text)
+    text = _handle_off_topic_marker(text, user_id)
     return {
         "text": text,
         "link": state["link"],

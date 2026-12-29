@@ -53,6 +53,16 @@ class Config:
     # --- Davranış ---
     history_window: int
     dry_run: bool
+    # --- Spam & Trol Koruma (Guard) ---
+    guard_enabled: bool
+    guard_max_message_chars: int
+    guard_user_per_minute: int
+    guard_user_daily_limit: int
+    guard_media_audio_daily: int
+    guard_media_image_daily: int
+    guard_troll_strikes: int
+    guard_mute_hours: int
+    guard_global_daily_limit: int
 
     @staticmethod
     def from_env() -> "Config":
@@ -79,6 +89,15 @@ class Config:
             coalesce_pool_size=int(os.getenv("COALESCE_POOL_SIZE", "16")),
             history_window=int(os.getenv("HOTEL_HISTORY_WINDOW", "20")),
             dry_run=os.getenv("HOTEL_DRY_RUN", "0") == "1",
+            guard_enabled=os.getenv("GUARD_ENABLED", "1") != "0",
+            guard_max_message_chars=int(os.getenv("GUARD_MAX_MESSAGE_CHARS", "800")),
+            guard_user_per_minute=int(os.getenv("GUARD_USER_PER_MINUTE", "6")),
+            guard_user_daily_limit=int(os.getenv("GUARD_USER_DAILY_LIMIT", "50")),
+            guard_media_audio_daily=int(os.getenv("GUARD_MEDIA_AUDIO_DAILY", "5")),
+            guard_media_image_daily=int(os.getenv("GUARD_MEDIA_IMAGE_DAILY", "5")),
+            guard_troll_strikes=int(os.getenv("GUARD_TROLL_STRIKES", "3")),
+            guard_mute_hours=int(os.getenv("GUARD_MUTE_HOURS", "24")),
+            guard_global_daily_limit=int(os.getenv("GUARD_GLOBAL_DAILY_LIMIT", "2000")),
         )
 
 

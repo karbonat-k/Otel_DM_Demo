@@ -809,7 +809,9 @@
           body: JSON.stringify({ message: text, user_id: userId, platform: "Instagram", reset })
         });
         const data = await res.json();
-        appendMessage("bot", data.reply || "Mesaj alınamadı.", data);
+        if (!data.silent && data.reply) {
+          appendMessage("bot", data.reply, data);
+        }
       } catch (err) {
         appendMessage("bot", "Bağlantı hatası oluştu, lütfen tekrar deneyin.");
       } finally {
@@ -883,7 +885,7 @@
       await fetch("/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: "merhaba", user_id: userId, platform: "Instagram", reset: true })
+        body: JSON.stringify({ message: "", user_id: userId, platform: "Instagram", reset: true, reset_only: true })
       });
     }
   </script>

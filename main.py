@@ -64,10 +64,11 @@ class PriceRequest(BaseModel):
 
 
 class ChatRequest(BaseModel):
-    message: str
+    message: str = ""
     user_id: str = "web_demo_user"
     platform: str = "Instagram"
     reset: bool = False
+    reset_only: bool = False
 
 
 def _rooms_from_request(req: PriceRequest) -> list[dict]:
@@ -122,6 +123,8 @@ async def submit_onboarding(request: Request) -> dict:
 
 @app.get("/health")
 def health() -> dict:
+    import guard
+
     delivery_ready = CONFIG.dry_run or bool(CONFIG.manychat_token)
     return {
         "status": "ok",
@@ -129,6 +132,7 @@ def health() -> dict:
         "hotel": CONFIG.hotel_name,
         "delivery_ready": delivery_ready,
         "dry_run": CONFIG.dry_run,
+        "guard": guard.stats(),
     }
 
 
@@ -145,27 +149,56 @@ def price(req: PriceRequest, x_price_key: str | None = Header(default=None)) -> 
 def chat_endpoint(req: ChatRequest) -> dict:
     """Web demo arayüzü ve hızlı test için senkron sohbet ucu."""
     import agent
+    import guard
     import images
     import memory
 
     if req.reset:
         memory.clear(req.user_id)
+        if req.reset_only:
+            return {
+                "reply": "",
+                "silent": True,
+                "blocked": False,
+                "link": None,
+                "images": [],
+                "image_keys": [],
+                "escalated": False,
+                "escalation_info": None,
+            }
 
+    decision = guard.check_message(req.user_id, req.message, channel="demo")
+    if not decision.allow:
+        return {
+            "reply": decision.reply or "",
+            "silent": decision.silent,
+            "blocked": True,
+            "block_reason": decision.reason,
+            "link": None,
+            "images": [],
+            "image_keys": [],
+            "escalated": False,
+            "escalation_info": None,
+        }
+
+    clean_msg = decision.cleaned_text
     history = memory.load(req.user_id)
     result = agent.respond(
-        req.message,
+        clean_msg,
         history=history,
         user_id=req.user_id,
         platform=req.platform,
     )
     answer = (result.get("text") or "").strip() or agent.FALLBACK_TEXT
-    memory.save(req.user_id, req.platform, "user", req.message)
+    memory.save(req.user_id, req.platform, "user", clean_msg)
     memory.save(req.user_id, req.platform, "assistant", answer)
     img_keys = result.get("image_keys") or []
     if img_keys:
         memory.save(req.user_id, req.platform, "system", images.format_sent_marker(img_keys))
     return {
         "reply": answer,
+        "silent": False,
+        "blocked": False,
         "link": result.get("link"),
         "images": result.get("images") or [],
         "image_keys": img_keys,
@@ -216,13 +249,31 @@ def _resolve_message(raw: str) -> tuple[str | None, str]:
 
 def _process_batch(user_id: str, platform: str, raw_messages: list[str]) -> None:
     import agent
+    import guard
     import images
     import manychat
+    import media
     import memory
+
+    pre = guard.check_pre_media(user_id, channel="live")
+    if not pre.allow:
+        if pre.reply and not pre.silent:
+            try:
+                manychat.deliver_answer(user_id, platform, pre.reply, None)
+            except Exception as e:
+                log.warning("guard pre-media deliver error user=%s: %s", user_id, e)
+        return
 
     resolved: list[str] = []
     failed_kinds: set[str] = set()
+    media_limit_reply: str | None = None
     for raw in raw_messages:
+        kind = media.classify_media_url(raw)
+        if kind in ("audio", "image"):
+            m_dec = guard.check_media(user_id, kind)
+            if not m_dec.allow:
+                media_limit_reply = m_dec.reply
+                continue
         try:
             text, kind = _resolve_message(raw)
         except Exception as e:
@@ -234,6 +285,12 @@ def _process_batch(user_id: str, platform: str, raw_messages: list[str]) -> None
             failed_kinds.add(kind)
 
     if not resolved:
+        if media_limit_reply:
+            try:
+                manychat.deliver_answer(user_id, platform, media_limit_reply, None)
+            except Exception as e:
+                log.warning("media-limit deliver error user=%s: %s", user_id, e)
+            return
         if failed_kinds:
             msg = (
                 _AUDIO_FAIL if failed_kinds == {"audio"}
@@ -247,10 +304,20 @@ def _process_batch(user_id: str, platform: str, raw_messages: list[str]) -> None
         return
 
     combined = " ".join(resolved)
+    decision = guard.check_message(user_id, combined, channel="live")
+    if not decision.allow:
+        if decision.reply and not decision.silent:
+            try:
+                manychat.deliver_answer(user_id, platform, decision.reply, None)
+            except Exception as e:
+                log.warning("guard deliver error user=%s: %s", user_id, e)
+        return
+
+    clean_msg = decision.cleaned_text
 
     try:
         history = memory.load(user_id)
-        result = agent.respond(combined, history, user_id=user_id, platform=platform)
+        result = agent.respond(clean_msg, history, user_id=user_id, platform=platform)
         answer = (result.get("text") or "").strip() or agent.FALLBACK_TEXT
         link = result.get("link")
         imgs = result.get("images") or []
@@ -261,7 +328,7 @@ def _process_batch(user_id: str, platform: str, raw_messages: list[str]) -> None
 
     try:
         delivered = manychat.deliver_answer(user_id, platform, answer, link)
-        memory.save(user_id, platform, "user", combined)
+        memory.save(user_id, platform, "user", clean_msg)
         if delivered:
             memory.save(user_id, platform, "assistant", answer)
             if imgs:

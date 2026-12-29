@@ -130,3 +130,29 @@ def notify_staff(
     except Exception as e:
         log.warning("Telegram bağlantı hatası: %s", e)
         return {"sent": False, "error": str(e), "summary": summary}
+
+
+def notify_guard_alert(title: str, detail: str) -> bool:
+    """Spam/acil fren gibi sistem koruma olaylarını Telegram üzerinden bildirir."""
+    text = f"🛡️ SİSTEM KORUMA UYARISI\n🏨 {CONFIG.hotel_name}\n\n⚠️ {title}\n{detail}"
+    if CONFIG.dry_run:
+        log.info("[DRY_RUN] Telegram koruma uyarısı: %s — %s", title, detail)
+        return True
+    if not CONFIG.telegram_bot_token or not CONFIG.admin_chat_id:
+        log.warning("Telegram ayarı eksik; koruma uyarısı yalnızca loglandı: %s", title)
+        return False
+    url = f"https://api.telegram.org/bot{CONFIG.telegram_bot_token}/sendMessage"
+    try:
+        r = requests.post(
+            url,
+            json={"chat_id": CONFIG.admin_chat_id, "text": text},
+            timeout=_TIMEOUT,
+            verify=_VERIFY_SSL,
+        )
+        ok = r.status_code == 200 and r.json().get("ok") is True
+        if not ok:
+            log.warning("Telegram koruma uyarısı hatası: %s %s", r.status_code, r.text[:200])
+        return bool(ok)
+    except Exception as e:
+        log.warning("Telegram koruma uyarısı bağlantı hatası: %s", e)
+        return False
