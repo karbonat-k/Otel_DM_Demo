@@ -77,7 +77,7 @@ class Config:
             coalesce_straggler_ms=int(os.getenv("COALESCE_STRAGGLER_MS", "1200")),
             coalesce_max_iter=int(os.getenv("COALESCE_MAX_ITER", "4")),
             coalesce_pool_size=int(os.getenv("COALESCE_POOL_SIZE", "16")),
-            history_window=int(os.getenv("HOTEL_HISTORY_WINDOW", "15")),
+            history_window=int(os.getenv("HOTEL_HISTORY_WINDOW", "20")),
             dry_run=os.getenv("HOTEL_DRY_RUN", "0") == "1",
         )
 
