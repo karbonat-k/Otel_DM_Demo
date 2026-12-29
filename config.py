@@ -40,6 +40,10 @@ class Config:
     # --- Telegram (Personel Bildirimi / Escalation) ---
     telegram_bot_token: str | None
     admin_chat_id: str | None
+    # --- iPhone / iCloud Takvim Uyarısı (Acil Fren Bildirimi) ---
+    icloud_calendar_email: str | None
+    icloud_app_password: str | None
+    icloud_calendar_name: str
     # --- ManyChat & Supabase (Aşama 2 ve 3 için hazır, opsiyonel) ---
     manychat_token: str | None
     supabase_url: str | None
@@ -79,6 +83,9 @@ class Config:
             vision_max_mb=int(os.getenv("HOTEL_VISION_MAX_MB", "8")),
             telegram_bot_token=os.getenv("TELEGRAM_BOT_TOKEN"),
             admin_chat_id=os.getenv("ADMIN_CHAT_ID"),
+            icloud_calendar_email=os.getenv("ICLOUD_CALENDAR_EMAIL"),
+            icloud_app_password=os.getenv("ICLOUD_APP_PASSWORD"),
+            icloud_calendar_name=os.getenv("ICLOUD_CALENDAR_NAME", ""),
             manychat_token=os.getenv("MANYCHAT_API_TOKEN") or os.getenv("CAM_MANYCHAT_TOKEN"),
             supabase_url=os.getenv("SUPABASE_URL"),
             supabase_service_key=os.getenv("SUPABASE_SERVICE_ROLE_KEY"),

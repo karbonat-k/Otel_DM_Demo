@@ -123,6 +123,7 @@ async def submit_onboarding(request: Request) -> dict:
 
 @app.get("/health")
 def health() -> dict:
+    import calendar_alert
     import guard
 
     delivery_ready = CONFIG.dry_run or bool(CONFIG.manychat_token)
@@ -131,6 +132,7 @@ def health() -> dict:
         "service": "otel-dm-demo",
         "hotel": CONFIG.hotel_name,
         "delivery_ready": delivery_ready,
+        "calendar_alert_ready": calendar_alert.is_configured(),
         "dry_run": CONFIG.dry_run,
         "guard": guard.stats(),
     }

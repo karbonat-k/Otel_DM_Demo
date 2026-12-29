@@ -175,7 +175,35 @@ def run_tests() -> None:
         assert mock_tr.call_count == 5, f"Transcribe must be called exactly 5 times, got {mock_tr.call_count}"
         assert "5 adet" in delivered_msgs[-1], f"Expected 5-limit notice on 6th audio, got {delivered_msgs[-1]!r}"
 
-    print("TÜM KORUMA TESTLERİ BAŞARIYLA GEÇTİ (17/17)!")
+    # 18. iPhone / iCloud Takvim uyarısı ICS ve CalDAV akışı doğrulaması
+    import calendar_alert
+    uid, ics = calendar_alert.build_alert_ics("2000 Mesaj Sınırı Aşıldı", "Acil fren devreye girdi.")
+    assert uid.startswith("solen-guard-")
+    assert "BEGIN:VEVENT" in ics and "BEGIN:VALARM" in ics and "TRIGGER:-PT1M" in ics
+
+    sample_list_xml = """<?xml version="1.0" encoding="utf-8"?>
+    <d:multistatus xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav">
+      <d:response>
+        <d:href>/123/calendars/tasks/</d:href>
+        <d:propstat><d:prop>
+          <d:resourcetype><d:collection/><c:calendar/></d:resourcetype>
+          <d:displayname>Reminders</d:displayname>
+          <c:supported-calendar-component-set><c:comp name="VTODO"/></c:supported-calendar-component-set>
+        </d:prop></d:propstat>
+      </d:response>
+      <d:response>
+        <d:href>/123/calendars/home/</d:href>
+        <d:propstat><d:prop>
+          <d:resourcetype><d:collection/><c:calendar/></d:resourcetype>
+          <d:displayname>Ev</d:displayname>
+          <c:supported-calendar-component-set><c:comp name="VEVENT"/></c:supported-calendar-component-set>
+        </d:prop></d:propstat>
+      </d:response>
+    </d:multistatus>"""
+    picked = calendar_alert._pick_vevent_calendar(sample_list_xml, "https://p42-caldav.icloud.com/123/calendars/")
+    assert picked == "https://p42-caldav.icloud.com/123/calendars/home/", f"Unexpected calendar picked: {picked}"
+
+    print("TÜM KORUMA TESTLERİ BAŞARIYLA GEÇTİ (18/18)!")
 
 
 if __name__ == "__main__":
